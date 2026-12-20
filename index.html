@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#eee0cc">
+    <title>Feliz Navidad, papá y mamá</title>
+
+    <link rel="stylesheet" href="css/estilos.css">
+    <script src="js/main.js" defer></script>
+    <script src="js/efecto-navidad.js" defer></script>
+</head>
+
+<body>
+
+    <!-- MENSAJE NAVIDEÑO DE BIENVENIDA -->
+    <dialog id="mensajeBienvenida" class="ventana-bienvenida">
+        <div class="contenido-bienvenida">
+            <span class="detalle-bienvenida">✦ UN MENSAJE ESPECIAL ✦</span>
+            <h2>¡Feliz Navidad!</h2>
+            <h3>Mamá y papá ❤️</h3>
+            <p>Muchas gracias por este año inolvidable.</p>
+            <span class="firma-bienvenida">Con mucho cariño, JP</span>
+            <button id="cerrarBienvenida" class="boton-bienvenida">
+                ¡Qué empiece la Navidad!
+            </button>
+        </div>
+    </dialog>
+
+    <!-- PORTADA NAVIDEÑA -->
+    <header class="portada">
+
+        <div class="cielo-navideno">
+
+            <svg class="trineo" viewBox="0 0 720 230"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-label="Papá Noel viajando en su trineo tirado por dos renos">
+
+                <g class="equipo-volador">
+
+                    <!-- TRINEO -->
+                    <g class="trineo-dibujo">
+                        <path d="M25 168 Q80 193 190 169 Q205 165 205 151"
+                            fill="none" stroke="#98713e" stroke-width="7"
+                            stroke-linecap="round"/>
+
+                        <path d="M40 117 L185 117 L166 163 L66 163 Z"
+                            fill="#792d32" stroke="#562126" stroke-width="3"/>
+
+                        <path d="M48 124 L177 124" stroke="#e4bd7b" stroke-width="5"/>
+                        <circle cx="80" cy="142" r="5" fill="#e4bd7b"/>
+                        <circle cx="145" cy="142" r="5" fill="#e4bd7b"/>
+
+                        <!-- PAPÁ NOEL -->
+                        <g class="santa">
+                            <path d="M75 112 Q76 69 112 69 Q151 69 155 112 Z"
+                                fill="#a83339"/>
+
+                            <circle cx="115" cy="62" r="28" fill="#f2c9a6"/>
+
+                            <path d="M89 69 Q93 104 116 101 Q141 101 145 68
+                                    Q132 83 116 80 Q100 83 89 69"
+                                fill="#fff0db"/>
+
+                            <circle cx="105" cy="61" r="2.8" fill="#49352c"/>
+                            <circle cx="125" cy="61" r="2.8" fill="#49352c"/>
+
+                            <path d="M87 42 Q98 5 132 28 L145 47 Z"
+                                fill="#a83339"/>
+                            <path d="M87 43 Q115 34 145 47"
+                                stroke="#fff0db" stroke-width="10"
+                                stroke-linecap="round"/>
+                            <circle cx="132" cy="26" r="8" fill="#fff0db"/>
+
+                            <rect x="91" y="108" width="48" height="9" fill="#e4bd7b"/>
+                            <rect x="110" y="106" width="12" height="13"
+                                fill="#e4bd7b" stroke="#562126" stroke-width="2"/>
+                        </g>
+
+                        <!-- SACO DE REGALOS -->
+                        <path d="M151 79 Q179 53 198 88 Q209 115 176 119
+                                Q151 111 151 79"
+                            fill="#526744"/>
+                        <path d="M169 82 Q177 66 188 77 M169 82 Q156 67 151 80"
+                            stroke="#e4bd7b" stroke-width="5" fill="none"/>
+                    </g>
+
+                    <!-- RIENDAS -->
+                    <path d="M190 125 Q265 105 330 115"
+                        stroke="#98713e" stroke-width="3"
+                        stroke-dasharray="6 6" fill="none"/>
+                    <path d="M190 135 Q340 160 470 115"
+                        stroke="#98713e" stroke-width="3"
+                        stroke-dasharray="6 6" fill="none"/>
+
+                    <!-- RENO 1 -->
+                    <g class="reno reno-uno" transform="translate(300 48)">
+                        <ellipse cx="45" cy="76" rx="43" ry="23" fill="#79563c"/>
+                        <path d="M69 70 Q83 46 94 32 L110 42 L91 81" fill="#79563c"/>
+                        <path d="M89 38 Q96 12 124 23 L136 40 L120 54 L99 52 Z" fill="#79563c"/>
+                        <ellipse cx="135" cy="42" rx="11" ry="8" fill="#a87958"/>
+                        <circle cx="140" cy="40" r="3" fill="#35251d"/>
+                        <circle cx="117" cy="30" r="3.5" fill="#2c211b"/>
+
+                        <path d="M104 21 L96 3 L86 -5 M96 3 L102 -9
+                                M121 22 L130 3 L145 -3 M130 3 L127 -11"
+                            stroke="#79563c" stroke-width="5"
+                            fill="none" stroke-linecap="round"/>
+
+                        <path d="M20 88 L14 119 M43 91 L45 120
+                                M67 88 L72 117 M83 84 L91 113"
+                            stroke="#79563c" stroke-width="7"
+                            stroke-linecap="round"/>
+
+                        <path d="M55 57 Q77 55 95 60"
+                            stroke="#c49a5c" stroke-width="5" fill="none"/>
+                        <circle cx="78" cy="58" r="5" fill="#c49a5c"/>
+                    </g>
+
+                    <!-- RENO 2 -->
+                    <g class="reno reno-dos" transform="translate(480 12) scale(.92)">
+                        <ellipse cx="45" cy="76" rx="43" ry="23" fill="#8a6547"/>
+                        <path d="M69 70 Q83 46 94 32 L110 42 L91 81" fill="#8a6547"/>
+                        <path d="M89 38 Q96 12 124 23 L136 40 L120 54 L99 52 Z" fill="#8a6547"/>
+                        <ellipse cx="135" cy="42" rx="11" ry="8" fill="#a87958"/>
+                        <circle cx="140" cy="40" r="3" fill="#35251d"/>
+                        <circle cx="117" cy="30" r="3.5" fill="#2c211b"/>
+
+                        <path d="M104 21 L96 3 L86 -5 M96 3 L102 -9
+                                M121 22 L130 3 L145 -3 M130 3 L127 -11"
+                            stroke="#8a6547" stroke-width="5"
+                            fill="none" stroke-linecap="round"/>
+
+                        <path d="M20 88 L14 119 M43 91 L45 120
+                                M67 88 L72 117 M83 84 L91 113"
+                            stroke="#8a6547" stroke-width="7"
+                            stroke-linecap="round"/>
+
+                        <path d="M55 57 Q77 55 95 60"
+                            stroke="#c49a5c" stroke-width="5" fill="none"/>
+                        <circle cx="78" cy="58" r="5" fill="#c49a5c"/>
+                    </g>
+
+                </g>
+            </svg>
+
+        </div>
+
+        <!-- ESCENA NAVIDEÑA DECORATIVA -->
+        <div class="decoracion-navidad">
+
+            <!-- ÁRBOL NAVIDEÑO -->
+            <div class="arbol-navidad">
+                <svg viewBox="0 0 180 260" class="ilustracion-arbol"
+                    xmlns="http://www.w3.org/2000/svg">
+
+                    <path d="M90 5 L97 22 L115 23 L101 35 L106 53
+                            L90 43 L74 53 L79 35 L65 23 L83 22 Z"
+                        fill="#C39A56"/>
+
+                    <path d="M90 32 L47 105 L70 99 L30 157
+                            L61 148 L17 213 L163 213 L119 148
+                            L150 157 L110 99 L133 105 Z"
+                        fill="#344B38"/>
+
+                    <path d="M90 50 L62 105 L85 98 L48 157
+                            L83 146 L39 203"
+                        stroke="#526B49" stroke-width="4"
+                        fill="none" stroke-linecap="round"/>
+
+                    <path d="M90 50 L118 105 L95 98 L132 157
+                            L97 146 L141 203"
+                        stroke="#526B49" stroke-width="4"
+                        fill="none" stroke-linecap="round"/>
+
+                    <path d="M57 111 Q90 128 123 111
+                            M39 169 Q90 190 141 169"
+                        fill="none" stroke="#D5B77D"
+                        stroke-width="3" stroke-linecap="round"/>
+
+                    <g fill="#F5D99A">
+                        <circle cx="65" cy="111" r="4"/>
+                        <circle cx="91" cy="120" r="4"/>
+                        <circle cx="116" cy="111" r="4"/>
+                        <circle cx="49" cy="171" r="4"/>
+                        <circle cx="77" cy="181" r="4"/>
+                        <circle cx="105" cy="181" r="4"/>
+                        <circle cx="131" cy="170" r="4"/>
+                    </g>
+
+                    <g stroke="#EBD9BD" stroke-width="1">
+                        <circle cx="87" cy="83" r="7" fill="#A63B40"/>
+                        <circle cx="55" cy="148" r="7" fill="#C69A54"/>
+                        <circle cx="121" cy="145" r="7" fill="#A63B40"/>
+                        <circle cx="88" cy="171" r="7" fill="#EBD9BD"/>
+                        <circle cx="112" cy="202" r="7" fill="#A63B40"/>
+                    </g>
+
+                    <path d="M77 211 L103 211 L103 242 L77 242 Z" fill="#79563C"/>
+                    <ellipse cx="90" cy="245" rx="68" ry="7"
+                        fill="#C8B394" opacity=".55"/>
+                </svg>
+
+                <div class="regalos">
+                    <div class="regalo regalo-uno"></div>
+                    <div class="regalo regalo-dos"></div>
+                    <div class="regalo regalo-tres"></div>
+                </div>
+            </div>
+
+            <!-- ELFITO -->
+            <div class="elfo">
+                <svg viewBox="0 0 110 155" class="ilustracion-elfo"
+                    xmlns="http://www.w3.org/2000/svg">
+
+                    <path d="M24 64 Q4 43 12 70 L34 80 Z" fill="#E8B98F"/>
+                    <path d="M84 64 Q105 43 98 70 L75 80 Z" fill="#E8B98F"/>
+
+                    <path d="M29 91 Q55 76 81 91 L91 139
+                            Q55 151 19 139 Z" fill="#405B3D"/>
+
+                    <path d="M36 87 L75 87 L70 99 L41 99 Z" fill="#A6383E"/>
+
+                    <ellipse cx="55" cy="65" rx="31" ry="34" fill="#F0C9A6"/>
+                    <ellipse cx="34" cy="75" rx="7" ry="4" fill="#D98D79" opacity=".6"/>
+                    <ellipse cx="76" cy="75" rx="7" ry="4" fill="#D98D79" opacity=".6"/>
+
+                    <ellipse cx="44" cy="64" rx="3" ry="4" fill="#49352C"/>
+                    <ellipse cx="66" cy="64" rx="3" ry="4" fill="#49352C"/>
+                    <path d="M46 78 Q55 87 65 78"
+                        fill="none" stroke="#8E4940"
+                        stroke-width="2.5" stroke-linecap="round"/>
+
+                    <path d="M24 44 Q30 4 88 23 L77 50 Z" fill="#A6383E"/>
+                    <path d="M24 44 Q50 36 79 50"
+                        stroke="#F7EBDD" stroke-width="10"
+                        stroke-linecap="round" fill="none"/>
+                    <circle cx="88" cy="22" r="9" fill="#F7EBDD"/>
+
+                    <path d="M26 101 L9 123 M83 101 L101 119"
+                        stroke="#405B3D" stroke-width="11"
+                        stroke-linecap="round"/>
+
+                    <circle cx="9" cy="124" r="7" fill="#F0C9A6"/>
+                    <circle cx="101" cy="120" r="7" fill="#F0C9A6"/>
+
+                    <circle cx="55" cy="109" r="3" fill="#D5B77D"/>
+                    <circle cx="55" cy="124" r="3" fill="#D5B77D"/>
+
+                    <path d="M39 139 L35 149 M71 139 L75 149"
+                        stroke="#79563C" stroke-width="7"
+                        stroke-linecap="round"/>
+
+                    <path d="M23 150 Q35 143 43 151 L39 155 L21 155 Z" fill="#A6383E"/>
+                    <path d="M67 151 Q76 143 87 150 L89 155 L70 155 Z" fill="#A6383E"/>
+                </svg>
+            </div>
+
+            <!-- MUÑECO DE NIEVE -->
+            <div class="muneco-nieve">
+                <svg viewBox="0 0 120 160" class="ilustracion-nieve"
+                    xmlns="http://www.w3.org/2000/svg">
+
+                    <path d="M30 90 L8 76 M90 90 L111 73"
+                        stroke="#79563C" stroke-width="5" stroke-linecap="round"/>
+
+                    <path d="M8 76 L3 66 M8 76 L19 65
+                            M111 73 L115 62 M111 73 L100 62"
+                        stroke="#79563C" stroke-width="3" stroke-linecap="round"/>
+
+                    <circle cx="60" cy="111" r="42"
+                        fill="#FFFAF0" stroke="#D5C9B9" stroke-width="2"/>
+
+                    <circle cx="60" cy="48" r="30"
+                        fill="#FFFAF0" stroke="#D5C9B9" stroke-width="2"/>
+
+                    <path d="M34 22 L87 22 L80 8 L42 8 Z" fill="#344B38"/>
+                    <path d="M29 24 L91 24"
+                        stroke="#A6383E" stroke-width="7" stroke-linecap="round"/>
+
+                    <circle cx="50" cy="45" r="3.5" fill="#49352C"/>
+                    <circle cx="70" cy="45" r="3.5" fill="#49352C"/>
+
+                    <path d="M59 51 L81 58 L59 63 Z" fill="#D47C43"/>
+                    <path d="M48 69 Q60 79 73 69"
+                        fill="none" stroke="#49352C"
+                        stroke-width="2" stroke-linecap="round"/>
+
+                    <path d="M31 83 Q60 94 88 82"
+                        stroke="#A6383E" stroke-width="10"
+                        fill="none" stroke-linecap="round"/>
+
+                    <path d="M75 87 L78 110 L90 107 L89 87" fill="#A6383E"/>
+
+                    <circle cx="60" cy="109" r="3.5" fill="#49352C"/>
+                    <circle cx="60" cy="126" r="3.5" fill="#49352C"/>
+                </svg>
+            </div>
+
+        </div>
+
+        <!-- MENSAJE PRINCIPAL -->
+        <main class="mensaje">
+            <p class="sobre-titulo">UN AÑO, MIL RECUERDOS</p>
+
+            <h1>
+                Feliz Navidad
+                <span>Papá y mamá</span>
+            </h1>
+
+            <div class="adorno">
+                <span></span>
+                <span class="estrella">✧</span>
+                <span></span>
+            </div>
+
+            <p class="dedicatoria">
+                Gracias por estar siempre, por acompañarme
+                en cada viaje, en cada competición y en cada paso.
+                <br>
+                Este año también ha sido vuestro.
+            </p>
+
+            <a href="#nuestro-ano" class="boton-descubrir">
+                DESCUBRID NUESTRO 2026
+                <span>↓</span>
+            </a>
+        </main>
+
+        <div class="nieve" aria-hidden="true"></div>
+
+        <div class="pie-portada">
+            <span>HECHO CON TODO MI CARIÑO</span>
+            <span>✦</span>
+            <span>JP · NAVIDAD 2026</span>
+        </div>
+
+    </header>
+
+    <!-- INTRODUCCIÓN -->
+    <section class="introduccion" id="nuestro-ano">
+        <p class="sobre-titulo">PARA RECORDAR SIEMPRE</p>
+        <h2>Un año inolvidable</h2>
+
+        <p>
+            Quince competiciones, muchos kilómetros,
+            nuevos desafíos y, sobre todo, vosotros
+            acompañándome en cada momento.
+        </p>
+
+        <div class="linea-decorativa"></div>
+        <span class="continuara">ESTA HISTORIA CONTINÚA...</span>
+    </section>
+
+    <!-- NAVEGACIÓN POR LOS RECUERDOS -->
+    <section class="seccion-recuerdos">
+
+        <p class="sobre-titulo">NUESTROS MOMENTOS</p>
+        <h2>Un pequeño recorrido por 2026</h2>
+
+        <p class="descripcion-recuerdos">
+            Cada apartado guarda una parte de este año.
+            Me gustaría que los descubrierais todos.
+        </p>
+
+        <div class="contenedor-tarjetas">
+
+            <!-- COMPETICIONES -->
+            <article class="tarjeta-recuerdo">
+                <span class="icono-recuerdo">🥋</span>
+                <h3>Competiciones</h3>
+                <p>
+                    Un año de esfuerzo, retos, aprendizajes
+                    y momentos inolvidables sobre el tatami.
+                </p>
+                <a href="paginas/competiciones-b.html">
+                    DESCUBRIR →
+                </a>
+            </article>
+
+            <!-- VIAJES -->
+            <article class="tarjeta-recuerdo">
+                <span class="icono-recuerdo">✈️</span>
+                <h3>Viajes</h3>
+                <p>
+                    Kilómetros recorridos, lugares descubiertos
+                    y experiencias compartidas.
+                </p>
+                <a href="paginas/viajes.html">
+                    DESCUBRIR →
+                </a>
+            </article>
+
+            <!-- GALERÍA -->
+            <article class="tarjeta-recuerdo">
+                <span class="icono-recuerdo">📷</span>
+                <h3>Nuestra galería</h3>
+                <p>
+                    Fotografías de esos pequeños y grandes
+                    momentos que merece la pena recordar.
+                </p>
+                <a href="paginas/galeria.html">
+                    DESCUBRIR →
+                </a>
+            </article>
+
+            <!-- MÚSICA -->
+            <article class="tarjeta-recuerdo">
+                <span class="icono-recuerdo">🎵</span>
+                <h3>Nuestra música</h3>
+                <p>
+                    Canciones que nos acompañaron y que
+                    siempre nos recordarán este año.
+                </p>
+                <a href="paginas/musica.html">
+                    DESCUBRIR →
+                </a>
+            </article>
+
+            <!-- CARTA -->
+            <article class="tarjeta-recuerdo">
+                <span class="icono-recuerdo">💌</span>
+                <h3>Carta para Papa Noel</h3>
+                <p>
+                    Querido Papa Noel...
+                </p>
+                <a href="paginas/carta.html">
+                    LEER CARTA →
+                </a>
+            </article>
+
+        </div>
+
+    </section>
+
+    <!-- MENSAJE FINAL -->
+    <footer class="pie-portada">
+        <span>CON TODO MI CARIÑO</span>
+        <span>✦</span>
+        <span>JP · NAVIDAD 2026</span>
+    </footer>
+
+    <!-- APERTURA DEL MENSAJE DE BIENVENIDA -->
+    <script>
+        const ventanaBienvenida = document.getElementById("mensajeBienvenida");
+        const botonBienvenida = document.getElementById("cerrarBienvenida");
+
+        ventanaBienvenida.showModal();
+
+        botonBienvenida.addEventListener("click", function () {
+            ventanaBienvenida.close();
+        });
+    </script>
+
+</body>
+</html>
