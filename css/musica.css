@@ -1,0 +1,411 @@
+
+/* =========================================
+   PÁGINA MUSICAL - NAVIDAD 2026
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #f5f0e7;
+    color: #342d28;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    padding-bottom: 125px;
+}
+
+/* CABECERA */
+
+.cabecera-musica {
+    background: #342d28;
+    color: #f5f0e7;
+    padding: 25px 8% 65px;
+}
+
+.volver-inicio {
+    display: inline-block;
+    color: #c5a879;
+    text-decoration: none;
+    font-size: 13px;
+    transition: color 0.3s;
+}
+
+.volver-inicio:hover {
+    color: #fff;
+}
+
+.texto-cabecera {
+    text-align: center;
+    max-width: 750px;
+    margin: 65px auto 0;
+}
+
+.etiqueta {
+    color: #c5a879;
+    font-size: 11px;
+    letter-spacing: 4px;
+}
+
+.texto-cabecera h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(38px, 6vw, 65px);
+    font-weight: normal;
+    margin: 18px 0;
+}
+
+.texto-cabecera p {
+    color: #e4d8c8;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* CONTENIDO */
+
+.contenido-musica {
+    max-width: 1150px;
+    margin: auto;
+    padding: 55px 25px;
+}
+
+.introduccion {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.detalle-seccion {
+    color: #a68a5b;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.introduccion h2 {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: normal;
+    margin: 14px 0;
+}
+
+.introduccion p {
+    color: #776d62;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* TARJETAS */
+
+.lista-canciones {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.tarjeta-cancion {
+    background: #fffdf9;
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px solid #e8dfd1;
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+}
+
+.tarjeta-cancion:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(52, 45, 40, 0.10);
+}
+
+.contenedor-portada {
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    aspect-ratio: 1 / 1;
+    background: #e5ddcf;
+}
+
+.portada {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s;
+}
+
+.tarjeta-cancion:hover .portada {
+    transform: scale(1.04);
+}
+
+.boton-reproducir {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    width: 45px;
+    height: 45px;
+    border: none;
+    border-radius: 50%;
+    background: #c5a879;
+    color: #342d28;
+    font-size: 17px;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.3s, transform 0.3s, background 0.3s;
+}
+
+.tarjeta-cancion:hover .boton-reproducir {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.boton-reproducir:hover {
+    background: #e4bd7b;
+}
+
+.tarjeta-cancion.activa {
+    border: 1px solid #b69a68;
+}
+
+.tarjeta-cancion.activa .boton-reproducir {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.datos-cancion {
+    padding: 15px 3px 5px;
+}
+
+.datos-cancion h3 {
+    font-family: Georgia, serif;
+    font-size: 18px;
+    font-weight: normal;
+    margin-bottom: 7px;
+}
+
+.datos-cancion p {
+    color: #85796c;
+    font-size: 13px;
+}
+
+/* REPRODUCTOR INFERIOR */
+
+.reproductor {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    min-height: 105px;
+    background: #342d28;
+    color: #f5f0e7;
+    border-top: 1px solid #8e7857;
+    padding: 15px 5%;
+    display: grid;
+    grid-template-columns: 1fr 1.5fr 1fr;
+    align-items: center;
+    gap: 25px;
+    z-index: 100;
+}
+
+.cancion-actual {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-width: 0;
+}
+
+.cancion-actual img {
+    width: 58px;
+    height: 58px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.informacion-actual {
+    min-width: 0;
+}
+
+.informacion-actual h3 {
+    font-family: Georgia, serif;
+    font-size: 14px;
+    font-weight: normal;
+    margin-bottom: 6px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.informacion-actual p {
+    color: #c5a879;
+    font-size: 12px;
+}
+
+/* BOTONES */
+
+.controles-reproductor {
+    width: 100%;
+    max-width: 480px;
+    margin: auto;
+}
+
+.botones-controles {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 10px;
+}
+
+.botones-controles button {
+    border: none;
+    background: transparent;
+    color: #f5f0e7;
+    font-size: 20px;
+    cursor: pointer;
+    transition: color 0.3s, transform 0.3s;
+}
+
+.botones-controles button:hover {
+    color: #e4bd7b;
+    transform: scale(1.1);
+}
+
+.botones-controles .boton-central {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #c5a879;
+    color: #342d28;
+    font-size: 15px;
+}
+
+.botones-controles .boton-central:hover {
+    background: #e4bd7b;
+    color: #342d28;
+}
+
+/* BARRA DE TIEMPO */
+
+.barra-tiempo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.barra-tiempo span {
+    font-size: 10px;
+    color: #d7c8b3;
+    min-width: 30px;
+    text-align: center;
+}
+
+.barra-tiempo input,
+.volumen input {
+    accent-color: #c5a879;
+    cursor: pointer;
+}
+
+.barra-tiempo input {
+    width: 100%;
+}
+
+/* VOLUMEN */
+
+.volumen {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.volumen input {
+    width: 100px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 800px) {
+
+    .lista-canciones {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+    }
+
+    .reproductor {
+        grid-template-columns: 1fr 1.5fr;
+        gap: 12px;
+        padding: 12px 15px;
+    }
+
+    .volumen {
+        display: none;
+    }
+}
+
+@media (max-width: 500px) {
+
+    .cabecera-musica {
+        padding: 20px 6% 45px;
+    }
+
+    .texto-cabecera {
+        margin-top: 50px;
+    }
+
+    .contenido-musica {
+        padding: 40px 15px;
+    }
+
+    .introduccion h2 {
+        font-size: 27px;
+    }
+
+    .lista-canciones {
+        gap: 12px;
+    }
+
+    .tarjeta-cancion {
+        padding: 9px;
+    }
+
+    .datos-cancion h3 {
+        font-size: 15px;
+    }
+
+    .datos-cancion p {
+        font-size: 11px;
+    }
+
+    .boton-reproducir {
+        width: 36px;
+        height: 36px;
+        opacity: 1;
+        transform: none;
+    }
+
+    .reproductor {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        padding: 12px 15px;
+    }
+
+    .cancion-actual {
+        justify-content: center;
+    }
+
+    .cancion-actual img {
+        width: 45px;
+        height: 45px;
+    }
+
+    .informacion-actual {
+        flex: 1;
+    }
+
+    .botones-controles {
+        margin-bottom: 7px;
+    }
+
+    body {
+        padding-bottom: 170px;
+    }
+}

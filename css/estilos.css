@@ -1,0 +1,1304 @@
+
+/* =========================================
+   NAVIDAD 2026 - JP
+   Estilos principales de la página
+========================================= */
+
+/* Colores generales */
+:root {
+    --beige: #eee0cc;
+    --beige-claro: #f5eadb;
+    --beige-oscuro: #ddc6a9;
+    --granate: #792d32;
+    --granate-oscuro: #562126;
+    --verde: #344b38;
+    --dorado: #ad8751;
+    --texto: #392d25;
+}
+
+/* Configuración general */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--beige);
+    color: var(--texto);
+    font-family: Georgia, "Times New Roman", serif;
+    overflow-x: hidden;
+}
+
+/* =========================================
+   PORTADA
+========================================= */
+
+.portada {
+    min-height: 100svh;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background:
+        radial-gradient(ellipse at 50% 40%,
+            #f8eddf 0%,
+            #eee0cc 52%,
+            #dfc7a9 100%);
+}
+
+/* Luces ambientales */
+.brillo {
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    filter: blur(85px);
+    opacity: 0.25;
+    pointer-events: none;
+}
+
+.brillo-uno {
+    background: #d3a66d;
+    top: 10%;
+    left: -150px;
+}
+
+.brillo-dos {
+    background: #a64b45;
+    bottom: 5%;
+    right: -170px;
+}
+
+/* =========================================
+   NAVEGACIÓN
+========================================= */
+
+.navegacion {
+    width: 100%;
+    height: 82px;
+    display: flex;
+    align-items: center;
+    padding: 0 7%;
+    gap: 22px;
+    border-bottom: 1px solid rgba(86, 33, 38, 0.17);
+    position: relative;
+    z-index: 5;
+}
+
+.logo {
+    color: var(--granate);
+    font-size: 39px;
+    text-decoration: none;
+    font-style: italic;
+    letter-spacing: -3px;
+}
+
+.separador {
+    width: 1px;
+    height: 34px;
+    background: var(--dorado);
+}
+
+.nav-texto {
+    color: var(--granate-oscuro);
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 4px;
+}
+
+/* =========================================
+   DECORACIÓN
+========================================= */
+
+.rama {
+    position: absolute;
+    color: var(--dorado);
+    font-size: 45px;
+    opacity: 0.55;
+}
+
+.rama-izquierda {
+    left: 7%;
+    top: 25%;
+}
+
+.rama-derecha {
+    right: 7%;
+    top: 28%;
+}
+
+/* =========================================
+   TRINEO DE PAPÁ NOEL
+========================================= */
+
+
+.cielo-navideno {
+    width: min(720px, 92%);
+    height: 190px;
+    top: 35px;
+    z-index: 3;
+    position: absolute;
+    left: 0;
+    pointer-events: none;
+    animation: cruzar-cielo 19s linear infinite;
+}
+
+@keyframes cruzar-cielo {
+    0% {
+        transform: translateX(-110%);
+    }
+
+    100% {
+        transform: translateX(110vw);
+    }
+}
+
+
+.trineo {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    filter: drop-shadow(0 8px 8px rgba(80, 48, 30, 0.15));
+}
+
+.equipo-volador {
+    animation: volar 2.5s ease-in-out infinite;
+}
+
+@keyframes cruzar-cielo {
+    0% {
+        transform: translateX(-110%);
+    }
+    100% {
+        transform: translateX(110vw);
+    }
+}
+
+@keyframes volar {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-9px);
+    }
+}
+
+/* =========================================
+   MENSAJE PRINCIPAL
+========================================= */
+
+.mensaje {
+    width: min(850px, 90%);
+    text-align: center;
+    margin: auto;
+    padding: 160px 0 100px;
+    position: relative;
+    z-index: 2;
+}
+
+.sobre-titulo {
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 5px;
+    color: var(--granate);
+    margin-bottom: 25px;
+}
+
+.mensaje h1 {
+    color: var(--texto);
+    font-size: clamp(55px, 9vw, 105px);
+    font-weight: normal;
+    line-height: 1.05;
+    font-style: italic;
+    letter-spacing: -4px;
+}
+
+.mensaje h1 span {
+    display: block;
+    color: var(--granate);
+    font-size: clamp(45px, 7vw, 82px);
+    margin-top: 15px;
+}
+
+.adorno {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 17px;
+    margin: 28px auto;
+}
+
+.adorno span:not(.estrella) {
+    width: 75px;
+    height: 1px;
+    background: var(--dorado);
+}
+
+.estrella {
+    color: var(--dorado);
+    font-size: 25px;
+}
+
+.dedicatoria {
+    max-width: 580px;
+    margin: 0 auto;
+    color: #59473a;
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+/* Botón */
+.boton-descubrir {
+    margin-top: 42px;
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+    padding: 15px 25px;
+    color: var(--granate);
+    border: 1px solid var(--granate);
+    border-radius: 40px;
+    text-decoration: none;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    transition: all 0.3s ease;
+}
+
+.boton-descubrir:hover {
+    background: var(--granate);
+    color: var(--beige-claro);
+    transform: translateY(-4px);
+}
+
+.boton-descubrir span {
+    font-size: 19px;
+}
+
+/* =========================================
+   NIEVE
+========================================= */
+
+.nieve {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.55;
+    background-image:
+        radial-gradient(3px 3px at 10% 20%, white 50%, transparent),
+        radial-gradient(2px 2px at 30% 70%, white 50%, transparent),
+        radial-gradient(3px 3px at 60% 40%, white 50%, transparent),
+        radial-gradient(2px 2px at 80% 80%, white 50%, transparent),
+        radial-gradient(2px 2px at 90% 15%, white 50%, transparent);
+    background-size: 180px 180px;
+    animation: caer-nieve 12s linear infinite;
+}
+
+@keyframes caer-nieve {
+    from {
+        background-position: 0 0;
+    }
+    to {
+        background-position: 0 360px;
+    }
+}
+
+/* =========================================
+   PIE DE PORTADA
+========================================= */
+
+.pie-portada {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    padding: 22px;
+    color: var(--granate-oscuro);
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    letter-spacing: 3px;
+    border-top: 1px solid rgba(86, 33, 38, 0.15);
+    position: relative;
+    z-index: 2;
+}
+
+/* =========================================
+   INTRODUCCIÓN
+========================================= */
+
+.introduccion {
+    min-height: 65vh;
+    padding: 120px 20px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: var(--beige-claro);
+}
+
+.introduccion h2 {
+    color: var(--granate);
+    font-size: clamp(40px, 6vw, 65px);
+    font-weight: normal;
+    font-style: italic;
+    margin-bottom: 25px;
+}
+
+.introduccion > p:not(.sobre-titulo) {
+    max-width: 600px;
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+.linea-decorativa {
+    width: 90px;
+    height: 1px;
+    background: var(--dorado);
+    margin: 35px auto;
+}
+
+.continuara {
+    font-family: Arial, sans-serif;
+    color: var(--granate);
+    font-size: 10px;
+    letter-spacing: 4px;
+}
+
+/* =========================================
+   MÓVILES Y TABLETS
+========================================= */
+
+@media (max-width: 600px) {
+
+    .navegacion {
+        height: 65px;
+        padding: 0 6%;
+    }
+
+    .logo {
+        font-size: 32px;
+    }
+
+    .nav-texto {
+        font-size: 8px;
+        letter-spacing: 3px;
+    }
+
+    .cielo-navideno {
+        top: 100px;
+        width: 330px;
+    }
+
+    .mensaje {
+        padding: 185px 0 65px;
+    }
+
+    .mensaje h1 {
+        letter-spacing: -2px;
+    }
+
+    .mensaje h1 span {
+        margin-top: 12px;
+    }
+
+    .dedicatoria {
+        font-size: 15px;
+        padding: 0 10px;
+    }
+
+    .sobre-titulo {
+        font-size: 9px;
+        letter-spacing: 3px;
+    }
+
+    .rama {
+        font-size: 28px;
+    }
+
+    .pie-portada {
+        gap: 10px;
+        font-size: 7px;
+        letter-spacing: 1px;
+    }
+}
+
+/* Accesibilidad: reducir movimiento */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+
+/* =========================================
+   NUEVA ESCENA NAVIDEÑA
+========================================= */
+
+/* Trineo más grande */
+.cielo-navideno {
+    width: min(720px, 92%);
+    height: 190px;
+    top: 105px;
+    z-index: 3;
+}
+
+.trineo {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+/* Movimiento de vuelo */
+.equipo-volador {
+    transform-origin: center;
+    animation: vuelo-suave 2.5s ease-in-out infinite;
+}
+
+@keyframes vuelo-suave {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
+}
+
+/* Movimiento individual de los renos */
+.reno {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: reno-volando .65s ease-in-out infinite alternate;
+}
+
+.reno-dos {
+    animation-delay: .3s;
+}
+
+@keyframes reno-volando {
+    from { translate: 0 0; }
+    to { translate: 0 -5px; }
+}
+
+/* Papá Noel */
+.santa {
+    transform-box: fill-box;
+    transform-origin: bottom center;
+    animation: santa-saludo 2.5s ease-in-out infinite;
+}
+
+@keyframes santa-saludo {
+    0%, 100% { rotate: 0deg; }
+    50% { rotate: 2deg; }
+}
+
+/* =========================================
+   ÁRBOL Y PERSONAJES
+========================================= */
+
+.decoracion-navidad {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.arbol-navidad {
+    position: absolute;
+    bottom: 45px;
+    left: 7%;
+    width: 125px;
+    height: 190px;
+    animation: arbol-balanceo 5s ease-in-out infinite;
+}
+
+@keyframes arbol-balanceo {
+    0%, 100% { transform: rotate(0); }
+    50% { transform: rotate(1deg); }
+}
+
+.estrella-arbol {
+    position: absolute;
+    top: -5px;
+    left: 50px;
+    color: #b18a50;
+    font-size: 25px;
+    z-index: 4;
+    animation: estrella-brillo 2s infinite alternate;
+}
+
+@keyframes estrella-brillo {
+    from { opacity: .6; transform: scale(.9); }
+    to { opacity: 1; transform: scale(1.15); }
+}
+
+.copa-arbol,
+.nivel-arbol {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 52px solid transparent;
+    border-right: 52px solid transparent;
+    border-bottom: 76px solid #405b3d;
+}
+
+.copa-arbol {
+    top: 15px;
+    border-left-width: 39px;
+    border-right-width: 39px;
+    border-bottom-width: 65px;
+}
+
+.nivel-dos {
+    top: 50px;
+    border-bottom-color: #344b38;
+}
+
+.nivel-tres {
+    top: 88px;
+    border-left-width: 63px;
+    border-right-width: 63px;
+    border-bottom-width: 80px;
+    border-bottom-color: #293f30;
+}
+
+.tronco-arbol {
+    position: absolute;
+    bottom: 0;
+    left: 55px;
+    width: 18px;
+    height: 28px;
+    background: #79563c;
+}
+
+.bola {
+    position: absolute;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #b33e40;
+    z-index: 3;
+    box-shadow: 0 0 8px rgba(255, 220, 160, .5);
+}
+
+.bola-uno { top: 70px; left: 28px; }
+.bola-dos { top: 100px; left: 82px; background: #d6b16e; }
+.bola-tres { top: 130px; left: 42px; background: #e7d4b3; }
+.bola-cuatro { top: 145px; left: 92px; }
+
+/* Regalos */
+.regalos {
+    position: absolute;
+    bottom: 0;
+    left: -12px;
+    width: 145px;
+    height: 35px;
+}
+
+.regalo {
+    position: absolute;
+    bottom: 0;
+    width: 35px;
+    height: 27px;
+    background: #a4383d;
+    border: 2px solid #f0dfc7;
+}
+
+.regalo::before {
+    content: "";
+    position: absolute;
+    left: 13px;
+    top: -3px;
+    width: 5px;
+    height: 27px;
+    background: #e5c27e;
+}
+
+.regalo::after {
+    content: "";
+    position: absolute;
+    left: 7px;
+    top: -9px;
+    width: 15px;
+    height: 8px;
+    border: 3px solid #e5c27e;
+    border-radius: 50%;
+}
+
+.regalo-uno { left: 0; }
+.regalo-dos {
+    left: 40px;
+    height: 35px;
+    background: #405b3d;
+}
+.regalo-tres {
+    left: 82px;
+    width: 42px;
+    background: #c09255;
+}
+
+/* =========================================
+   ELFITO
+========================================= */
+
+.elfo {
+    position: absolute;
+    bottom: 48px;
+    right: 12%;
+    width: 65px;
+    height: 115px;
+    animation: elfo-saltar 2.2s ease-in-out infinite;
+}
+
+@keyframes elfo-saltar {
+    0%, 100% { transform: translateY(0) rotate(0); }
+    50% { transform: translateY(-8px) rotate(3deg); }
+}
+
+.cara-elfo {
+    position: absolute;
+    top: 30px;
+    left: 13px;
+    width: 40px;
+    height: 39px;
+    background: #edc49f;
+    border-radius: 50%;
+    z-index: 2;
+}
+
+.gorro-elfo {
+    position: absolute;
+    top: 5px;
+    left: 10px;
+    width: 45px;
+    height: 38px;
+    background: #a6383e;
+    clip-path: polygon(0 100%, 40% 0, 100% 100%);
+    z-index: 3;
+}
+
+.gorro-elfo::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #f7ead8;
+}
+
+.ojo-elfo {
+    position: absolute;
+    top: 15px;
+    left: 11px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #49352c;
+}
+
+.ojo-elfo + .ojo-elfo {
+    left: 25px;
+}
+
+.sonrisa-elfo {
+    position: absolute;
+    bottom: 6px;
+    left: 16px;
+    width: 9px;
+    height: 5px;
+    border-bottom: 2px solid #8b3c38;
+    border-radius: 50%;
+}
+
+.cuerpo-elfo {
+    position: absolute;
+    top: 66px;
+    left: 12px;
+    width: 42px;
+    height: 40px;
+    background: #405b3d;
+    clip-path: polygon(20% 0, 80% 0, 100% 100%, 0 100%);
+}
+
+.zapatos-elfo {
+    position: absolute;
+    bottom: 0;
+    left: 5px;
+    width: 55px;
+    height: 12px;
+    border-radius: 50%;
+    background: #a6383e;
+}
+
+/* =========================================
+   MUÑECO DE NIEVE
+========================================= */
+
+.muneco-nieve {
+    position: absolute;
+    bottom: 45px;
+    right: 5%;
+    width: 75px;
+    height: 115px;
+    animation: nieve-balanceo 3s ease-in-out infinite;
+}
+
+@keyframes nieve-balanceo {
+    0%, 100% { rotate: -2deg; }
+    50% { rotate: 2deg; }
+}
+
+.cabeza-nieve {
+    position: absolute;
+    top: 0;
+    left: 17px;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #fffaf0;
+    border: 1px solid #d6c9b5;
+}
+
+.cuerpo-nieve {
+    position: absolute;
+    bottom: 0;
+    left: 5px;
+    width: 65px;
+    height: 70px;
+    border-radius: 50%;
+    background: #fffaf0;
+    border: 1px solid #d6c9b5;
+}
+
+.ojo-nieve {
+    position: absolute;
+    top: 14px;
+    left: 11px;
+    width: 4px;
+    height: 4px;
+    background: #49352c;
+    border-radius: 50%;
+    z-index: 2;
+}
+
+.ojo-nieve + .ojo-nieve {
+    left: 26px;
+}
+
+.nariz-nieve {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    width: 13px;
+    height: 6px;
+    background: #c87943;
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.bufanda-nieve {
+    position: absolute;
+    top: 45px;
+    left: 10px;
+    width: 57px;
+    height: 9px;
+    background: #a6383e;
+    border-radius: 5px;
+    z-index: 3;
+}
+
+/* Ajustes en móviles */
+@media (max-width: 600px) {
+    .cielo-navideno {
+        width: 650px;
+        max-width: none;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .arbol-navidad {
+        left: 1%;
+        transform: scale(.7);
+        transform-origin: bottom left;
+    }
+
+    .elfo {
+        right: 17%;
+        transform: scale(.75);
+        transform-origin: bottom right;
+    }
+
+    .muneco-nieve {
+        right: 1%;
+        transform: scale(.7);
+        transform-origin: bottom right;
+    }
+}
+
+
+/* =========================================
+   ACABADO DE LAS ILUSTRACIONES
+========================================= */
+
+.arbol-navidad {
+    width: 180px;
+    height: 260px;
+    bottom: 42px;
+    left: 5%;
+    animation: arbol-balanceo 5s ease-in-out infinite;
+}
+
+.ilustracion-arbol {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    filter: drop-shadow(0 5px 5px rgba(70, 50, 30, .12));
+}
+
+.regalos {
+    bottom: 8px;
+    left: 20px;
+    transform: scale(1.05);
+}
+
+.elfo {
+    width: 90px;
+    height: 145px;
+    bottom: 45px;
+    right: 13%;
+    animation: elfo-saltar 2.5s ease-in-out infinite;
+}
+
+.ilustracion-elfo {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    filter: drop-shadow(0 5px 4px rgba(70, 50, 30, .12));
+}
+
+.muneco-nieve {
+    width: 95px;
+    height: 135px;
+    bottom: 43px;
+    right: 4%;
+    animation: nieve-balanceo 3s ease-in-out infinite;
+}
+
+.ilustracion-nieve {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    filter: drop-shadow(0 5px 4px rgba(70, 50, 30, .1));
+}
+
+@media (max-width: 600px) {
+    .cielo-navideno {
+        top: 20px;
+    }
+
+    .arbol-navidad {
+        transform: scale(.65);
+        transform-origin: bottom left;
+    }
+
+    .elfo {
+        transform: scale(.7);
+        transform-origin: bottom right;
+    }
+
+    .muneco-nieve {
+        transform: scale(.7);
+        transform-origin: bottom right;
+    }
+}
+
+
+/* TRINEO: RECORRIDO POR LA PARTE SUPERIOR */
+.cielo-navideno {
+    top: 10px !important;
+    z-index: 2;
+}
+
+/* Evitar que la ilustración invada el título */
+.trineo {
+    max-height: 155px;
+}
+
+@media (max-width: 600px) {
+    .cielo-navideno {
+        top: 10px !important;
+    }
+}
+
+
+/* EFECTO NAVIDEÑO GLOBAL */
+
+.particula-raton {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 99999;
+    user-select: none;
+    animation: desaparecer-particula 1.2s ease-out forwards;
+    will-change: transform, opacity;
+}
+
+@keyframes desaparecer-particula {
+    0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(1) rotate(0deg);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(var(--mov-x), var(--mov-y))
+                   scale(0.2) rotate(180deg);
+    }
+}
+
+
+/* =================================
+   VENTANA DE BIENVENIDA NAVIDEÑA
+================================= */
+
+.ventana-bienvenida {
+    width: min(90%, 420px);
+    border: 1px solid #c5a879;
+    border-radius: 16px;
+    padding: 0;
+    background: #342d28;
+    color: #f5f0e7;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.35);
+    overflow: hidden;
+}
+
+.ventana-bienvenida[open] {
+    animation: aparecerBienvenida 0.45s ease;
+}
+
+.ventana-bienvenida::backdrop {
+    background: rgba(25, 20, 17, 0.48);
+    backdrop-filter: blur(3px);
+}
+
+.contenido-bienvenida {
+    padding: 35px 28px;
+    text-align: center;
+}
+
+.detalle-bienvenida {
+    display: block;
+    color: #c5a879;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.contenido-bienvenida h2 {
+    color: #f5f0e7;
+    font-family: Georgia, serif;
+    font-size: 34px;
+    margin: 0 0 12px;
+}
+
+.contenido-bienvenida h3 {
+    color: #e4bd7b;
+    font-family: Georgia, serif;
+    font-size: 21px;
+    margin-bottom: 15px;
+}
+
+.contenido-bienvenida p {
+    color: #eee4d5;
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 18px;
+}
+
+.firma-bienvenida {
+    display: block;
+    color: #c5a879;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.boton-bienvenida {
+    background: #c5a879;
+    color: #342d28;
+    border: none;
+    border-radius: 8px;
+    padding: 13px 20px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.3s;
+}
+
+.boton-bienvenida:hover {
+    background: #e4bd7b;
+    transform: translateY(-2px);
+}
+
+@keyframes aparecerBienvenida {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+.ventana-bienvenida {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    margin: 0;
+}
+
+/* =========================================
+   SECCIÓN DE NAVEGACIÓN POR LOS RECUERDOS
+========================================= */
+
+.seccion-recuerdos {
+    position: relative;
+    padding: 110px 7% 120px;
+    text-align: center;
+    background:
+        radial-gradient(ellipse at 50% 0%,
+            #f8eddf 0%,
+            #eee0cc 65%,
+            #e6d4bd 100%);
+    overflow: hidden;
+}
+
+/* Título principal */
+
+.seccion-recuerdos > h2 {
+    color: var(--granate);
+    font-size: clamp(35px, 5vw, 55px);
+    font-weight: normal;
+    font-style: italic;
+    margin-bottom: 20px;
+}
+
+.descripcion-recuerdos {
+    max-width: 550px;
+    margin: 0 auto 55px;
+    color: #59473a;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+/* Contenedor de tarjetas */
+
+.contenedor-tarjetas {
+    width: min(1150px, 100%);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 25px;
+}
+
+/* Tarjetas */
+
+.tarjeta-recuerdo {
+    grid-column: span 2;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 290px;
+    padding: 35px 25px;
+    background: rgba(255, 250, 242, 0.78);
+    border: 1px solid rgba(173, 135, 81, 0.45);
+    border-radius: 5px;
+    box-shadow: 0 8px 25px rgba(74, 48, 32, 0.07);
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease,
+        background 0.35s ease;
+}
+
+/* Colocar las dos últimas tarjetas centradas */
+
+.tarjeta-recuerdo:nth-child(4) {
+    grid-column: 2 / span 2;
+}
+
+.tarjeta-recuerdo:nth-child(5) {
+    grid-column: 4 / span 2;
+}
+
+/* Detalle decorativo superior */
+
+.tarjeta-recuerdo::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 55px;
+    height: 3px;
+    background: var(--granate);
+}
+
+/* Iconos */
+
+.icono-recuerdo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 65px;
+    height: 65px;
+    margin-bottom: 22px;
+    border: 1px solid rgba(173, 135, 81, 0.55);
+    border-radius: 50%;
+    background: #f4e8d7;
+    font-size: 28px;
+    transition: transform 0.35s ease;
+}
+
+/* Títulos de las tarjetas */
+
+.tarjeta-recuerdo h3 {
+    color: var(--granate);
+    font-size: 23px;
+    font-weight: normal;
+    font-style: italic;
+    margin-bottom: 15px;
+}
+
+/* Descripciones */
+
+.tarjeta-recuerdo p {
+    color: #665448;
+    font-size: 14px;
+    line-height: 1.8;
+    max-width: 260px;
+    margin-bottom: 25px;
+}
+
+/* Enlaces */
+
+.tarjeta-recuerdo a {
+    display: inline-block;
+    margin-top: auto;
+    padding: 11px 20px;
+    color: var(--granate);
+    border: 1px solid var(--granate);
+    border-radius: 30px;
+    text-decoration: none;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    transition:
+        color 0.3s ease,
+        background 0.3s ease,
+        transform 0.3s ease;
+}
+
+/* Efectos al pasar el ratón */
+
+.tarjeta-recuerdo:hover {
+    transform: translateY(-9px);
+    background: #fffaf2;
+    box-shadow: 0 18px 35px rgba(74, 48, 32, 0.13);
+}
+
+.tarjeta-recuerdo:hover .icono-recuerdo {
+    transform: scale(1.1) rotate(-5deg);
+}
+
+.tarjeta-recuerdo a:hover {
+    background: var(--granate);
+    color: #fffaf2;
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   RESPONSIVE: TABLETS
+========================================= */
+
+@media (max-width: 900px) {
+
+    .contenedor-tarjetas {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+
+    .tarjeta-recuerdo,
+    .tarjeta-recuerdo:nth-child(4),
+    .tarjeta-recuerdo:nth-child(5) {
+        grid-column: auto;
+    }
+
+    .tarjeta-recuerdo:last-child {
+        grid-column: 1 / -1;
+        width: calc(50% - 10px);
+        justify-self: center;
+    }
+
+}
+
+/* =========================================
+   RESPONSIVE: MÓVILES
+========================================= */
+
+@media (max-width: 600px) {
+
+    .seccion-recuerdos {
+        padding: 80px 20px 90px;
+    }
+
+    .seccion-recuerdos > h2 {
+        font-size: 37px;
+        line-height: 1.2;
+    }
+
+    .descripcion-recuerdos {
+        font-size: 15px;
+        margin-bottom: 38px;
+    }
+
+    .contenedor-tarjetas {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        max-width: 390px;
+    }
+
+    .tarjeta-recuerdo,
+    .tarjeta-recuerdo:nth-child(4),
+    .tarjeta-recuerdo:nth-child(5),
+    .tarjeta-recuerdo:last-child {
+        grid-column: auto;
+        width: 100%;
+        min-height: 265px;
+        padding: 30px 22px;
+    }
+
+    .tarjeta-recuerdo h3 {
+        font-size: 22px;
+    }
+
+    .tarjeta-recuerdo p {
+        font-size: 14px;
+    }
+
+}

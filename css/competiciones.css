@@ -1,0 +1,782 @@
+
+/* =========================================================
+   COMPETICIONES 2026
+   Diseño documental - Versión B
+   ========================================================= */
+
+
+/* -------------------------
+   1. VARIABLES GENERALES
+------------------------- */
+
+:root {
+    --crema: #f3eee4;
+    --crema-oscuro: #e8dfd1;
+    --blanco: #fffdf8;
+    --burdeos: #702b35;
+    --burdeos-oscuro: #4b1c25;
+    --verde: #344b3b;
+    --dorado: #b3945b;
+    --texto: #302b27;
+    --texto-suave: #746b61;
+}
+
+
+/* -------------------------
+   2. CONFIGURACIÓN GENERAL
+------------------------- */
+
+.version-b {
+    margin: 0;
+    padding: 0;
+    background-color: var(--crema);
+    color: var(--texto);
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.7;
+}
+
+.version-b * {
+    box-sizing: border-box;
+}
+
+.version-b img {
+    display: block;
+    max-width: 100%;
+}
+
+.version-b a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.version-b h1,
+.version-b h2,
+.version-b h3,
+.version-b p {
+    margin-top: 0;
+}
+
+
+/* -------------------------
+   3. CABECERA PRINCIPAL
+------------------------- */
+
+.cabecera-competiciones {
+    position: relative;
+    min-height: 540px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 100px 8%;
+    background:
+        linear-gradient(
+            rgba(35, 25, 23, 0.78),
+            rgba(35, 25, 23, 0.82)
+        ),
+        var(--burdeos-oscuro);
+    color: var(--blanco);
+    text-align: center;
+}
+
+.volver-inicio {
+    position: absolute;
+    top: 30px;
+    left: 7%;
+    color: var(--blanco);
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    letter-spacing: 1px;
+    transition: color 0.3s ease;
+}
+
+.volver-inicio:hover {
+    color: var(--dorado);
+}
+
+.cabecera-contenido {
+    max-width: 850px;
+}
+
+.cabecera-contenido h1 {
+    margin: 15px 0 25px;
+    font-size: clamp(42px, 6vw, 76px);
+    line-height: 1.08;
+    font-weight: normal;
+}
+
+.cabecera-contenido > p:last-child {
+    max-width: 650px;
+    margin: 0 auto;
+    color: #e6ddd1;
+    font-size: 17px;
+}
+
+.etiqueta {
+    margin-bottom: 12px;
+    color: var(--dorado);
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+
+/* -------------------------
+   4. INTRODUCCIÓN
+------------------------- */
+
+.introduccion-documental {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 100px 30px 85px;
+    text-align: center;
+}
+
+.introduccion-documental h2 {
+    margin-bottom: 20px;
+    color: var(--burdeos);
+    font-size: clamp(30px, 4vw, 44px);
+    font-weight: normal;
+}
+
+.introduccion-documental > p:not(.etiqueta) {
+    max-width: 700px;
+    margin: 0 auto;
+    color: var(--texto-suave);
+    font-size: 17px;
+}
+
+
+/* -------------------------
+   5. ESTADÍSTICAS
+------------------------- */
+
+.estadisticas {
+    display: flex;
+    justify-content: center;
+    gap: 80px;
+    margin-top: 55px;
+}
+
+.estadistica {
+    min-width: 100px;
+}
+
+.estadistica span {
+    display: block;
+    color: var(--burdeos);
+    font-size: 43px;
+    line-height: 1.2;
+}
+
+.estadistica p {
+    margin-top: 8px;
+    color: var(--texto-suave);
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+
+/* -------------------------
+   6. BLOQUES DOCUMENTALES
+------------------------- */
+
+.documental {
+    width: 100%;
+    padding: 50px 7% 90px;
+}
+
+.documental:nth-of-type(even) {
+    background-color: var(--crema-oscuro);
+}
+
+.titulo-etapa {
+    max-width: 850px;
+    margin: 0 auto 75px;
+    text-align: center;
+}
+
+.titulo-etapa h2 {
+    margin-bottom: 20px;
+    color: var(--burdeos);
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: normal;
+}
+
+.titulo-etapa > p:not(.etiqueta) {
+    max-width: 650px;
+    margin: 0 auto;
+    color: var(--texto-suave);
+}
+
+
+/* -------------------------
+   7. CAPÍTULOS
+------------------------- */
+
+.capitulo {
+    width: 100%;
+    max-width: 1150px;
+    min-height: 350px;
+    margin: 0 auto 100px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 65px;
+}
+
+.capitulo:last-child {
+    margin-bottom: 0;
+}
+
+
+/* Capítulos alternos */
+
+.capitulo.invertido {
+    flex-direction: row-reverse;
+}
+
+
+/* -------------------------
+   8. CONTENEDOR DE IMÁGENES
+------------------------- */
+
+.capitulo-imagenes {
+    width: 52%;
+    min-width: 0;
+    height: 390px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+    gap: 12px;
+    overflow: hidden;
+}
+
+.capitulo-imagenes img {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 3px;
+}
+
+
+/* Cuando el capítulo solo tiene una foto */
+
+.capitulo-imagenes:has(img:only-child) {
+    grid-template-columns: 1fr;
+}
+
+.capitulo-imagenes img:only-child {
+    grid-column: 1 / -1;
+}
+
+
+/* -------------------------
+   9. TEXTO DE CADA CAPÍTULO
+------------------------- */
+
+.capitulo-texto {
+    width: 48%;
+    min-width: 0;
+}
+
+.capitulo-texto .fecha {
+    margin-bottom: 12px;
+    color: var(--dorado);
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.capitulo-texto h3 {
+    margin-bottom: 12px;
+    color: var(--burdeos);
+    font-size: clamp(28px, 3vw, 39px);
+    font-weight: normal;
+    line-height: 1.2;
+}
+
+.capitulo-texto .resultado {
+    margin-bottom: 20px;
+    color: var(--verde);
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.capitulo-texto p:not(.fecha):not(.resultado) {
+    color: var(--texto-suave);
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+
+/* -------------------------
+   10. AJP WEST EUROPE
+   Capítulo sin fotografías
+------------------------- */
+
+.version-b .capitulo.sin-imagen {
+    min-height: 250px;
+    max-width: 850px;
+    justify-content: center;
+    padding: 45px 60px;
+    background-color: var(--blanco);
+    border-left: 4px solid var(--dorado);
+}
+
+.version-b .capitulo.sin-imagen .capitulo-texto {
+    width: 100%;
+    max-width: 680px;
+}
+
+
+/* -------------------------
+   11. GALERÍA DE LA TEMPORADA
+------------------------- */
+
+.galeria-etapa-final {
+    padding: 100px 7%;
+    background-color: var(--verde);
+    text-align: center;
+}
+
+.galeria-etapa-final h2 {
+    margin-bottom: 45px;
+    color: var(--blanco);
+    font-size: clamp(30px, 4vw, 45px);
+    font-weight: normal;
+}
+
+.galeria-competicion {
+    width: 100%;
+    max-width: 1150px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: 260px;
+    gap: 15px;
+}
+
+.galeria-competicion img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 3px;
+}
+
+
+/* -------------------------
+   12. VIAJE FAMILIAR
+------------------------- */
+
+.viaje-familiar {
+    padding: 100px 7%;
+    background-color: var(--crema);
+}
+
+.viaje-familiar .titulo-etapa {
+    margin-bottom: 55px;
+}
+
+.fotos-viaje {
+    width: 100%;
+    max-width: 1150px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: 270px;
+    gap: 15px;
+}
+
+.fotos-viaje img {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 3px;
+}
+
+
+/* -------------------------
+   13. PIE DE PÁGINA
+------------------------- */
+
+.pie-competiciones {
+    padding: 35px 20px;
+    background-color: var(--burdeos-oscuro);
+    color: var(--blanco);
+    text-align: center;
+}
+
+.pie-competiciones p {
+    margin-bottom: 10px;
+    font-size: 13px;
+}
+
+.pie-competiciones a {
+    color: var(--dorado);
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.pie-competiciones a:hover {
+    color: var(--blanco);
+}
+
+
+/* -------------------------
+   14. AJUSTES INDIVIDUALES
+   Cada fotografía tiene su propia clase.
+   Cambia object-position para modificar el encuadre.
+------------------------- */
+
+/* AJP Valencia */
+.foto-ajp-valencia {
+    object-position: center center;
+}
+
+/* AJP Sevilla */
+.foto-ajp-sevilla {
+    object-position: center center;
+}
+
+/* AJP Barcelona */
+.foto-ajp-barcelona {
+    object-position: center center;
+}
+
+/* Valencia Cup */
+.foto-valencia-cup {
+    object-position: center center;
+}
+
+/* Kimura Cup */
+.foto-kimura-cup {
+    object-position: center center;
+}
+
+/* AJP Alicante */
+.foto-ajp-alicante {
+    object-position: center center;
+}
+
+/* Torrevieja */
+.foto-torrevieja {
+    object-position: center center;
+}
+
+/* World Cup */
+.foto-worldcup-mama {
+    object-position: center center;
+}
+
+.foto-worldcup-papa {
+    object-position: center center;
+}
+
+/* Open Águilas */
+.foto-open-aguilas {
+    object-position: center center;
+}
+
+/* Madrid */
+.foto-madrid-1 {
+    object-position: center center;
+}
+
+.foto-madrid-2 {
+    object-position: center center;
+}
+
+.foto-madrid-3 {
+    object-position: center center;
+}
+
+/* Bigastro */
+.foto-bigastro-1 {
+    object-position: center center;
+}
+
+.foto-bigastro-2 {
+    object-position: center center;
+}
+
+/* AJP National */
+.foto-national-1 {
+    object-position: center center;
+}
+
+.foto-national-2 {
+    object-position: center center;
+}
+
+.foto-national-3 {
+    object-position: center center;
+}
+
+.foto-national-4 {
+    object-position: center center;
+}
+
+.foto-national-5 {
+    object-position: center center;
+}
+
+/* Muro de Alcoy */
+.foto-muro-1 {
+    object-position: center center;
+}
+
+.foto-muro-2 {
+    object-position: center center;
+}
+
+/* Europe Cup */
+.foto-europe-cup {
+    object-position: center 85% !important;
+}
+
+/* Galería final */
+.foto-galeria-final-1 {
+    object-position: center center;
+}
+
+.foto-galeria-final-2 {
+    object-position: center center;
+}
+
+.foto-galeria-final-3 {
+    object-position: center center;
+}
+
+.foto-galeria-final-4 {
+    object-position: center center;
+}
+
+.foto-galeria-final-5 {
+    object-position: center center;
+}
+
+/* Puy du Fou */
+.foto-puydufu-1 {
+    object-position: center center;
+}
+
+.foto-puydufu-2 {
+    object-position: center center;
+}
+
+.foto-puydufu-3 {
+    object-position: center center;
+}
+
+.foto-puydufu-4 {
+    object-position: center center;
+}
+
+.foto-puydufu-5 {
+    object-position: center center;
+}
+
+.foto-puydufu-6 {
+    object-position: center center;
+}
+
+.foto-puydufu-7 {
+    object-position: center center;
+}
+
+/* Toledo */
+.foto-toledo-hotel {
+    object-position: center center;
+}
+
+/* Alcalá del Júcar */
+.foto-alcala-jucar {
+    object-position: center center;
+}
+
+
+/* -------------------------
+   15. TABLETS
+------------------------- */
+
+@media (max-width: 900px) {
+
+    .cabecera-competiciones {
+        min-height: 460px;
+        padding: 90px 7%;
+    }
+
+    .documental {
+        padding: 50px 5% 75px;
+    }
+
+    .capitulo {
+        gap: 35px;
+        margin-bottom: 75px;
+    }
+
+    .capitulo-imagenes {
+        height: 320px;
+    }
+
+    .estadisticas {
+        gap: 45px;
+    }
+
+    .galeria-competicion {
+        grid-auto-rows: 210px;
+    }
+
+    .fotos-viaje {
+        grid-auto-rows: 220px;
+    }
+}
+
+
+/* -------------------------
+   16. MÓVILES
+------------------------- */
+
+@media (max-width: 600px) {
+
+    .cabecera-competiciones {
+        min-height: 470px;
+        padding: 100px 25px 65px;
+    }
+
+    .volver-inicio {
+        top: 22px;
+        left: 22px;
+    }
+
+    .cabecera-contenido h1 {
+        font-size: 43px;
+    }
+
+    .cabecera-contenido > p:last-child {
+        font-size: 15px;
+    }
+
+    .introduccion-documental {
+        padding: 70px 25px;
+    }
+
+    .introduccion-documental > p:not(.etiqueta) {
+        font-size: 15px;
+    }
+
+    .estadisticas {
+        gap: 15px;
+        justify-content: space-around;
+    }
+
+    .estadistica {
+        min-width: 0;
+    }
+
+    .estadistica span {
+        font-size: 34px;
+    }
+
+    .estadistica p {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .documental {
+        padding: 65px 22px;
+    }
+
+    .titulo-etapa {
+        margin-bottom: 50px;
+    }
+
+    .capitulo,
+    .capitulo.invertido {
+        min-height: 0;
+        flex-direction: column;
+        gap: 25px;
+        margin-bottom: 65px;
+    }
+
+    .capitulo-imagenes {
+        width: 100%;
+        height: 290px;
+    }
+
+    .capitulo-texto {
+        width: 100%;
+    }
+
+    .capitulo-texto h3 {
+        font-size: 30px;
+    }
+
+    .capitulo-texto p:not(.fecha):not(.resultado) {
+        font-size: 15px;
+    }
+
+    .version-b .capitulo.sin-imagen {
+        padding: 30px 25px;
+    }
+
+    .galeria-etapa-final,
+    .viaje-familiar {
+        padding: 70px 22px;
+    }
+
+    .galeria-competicion {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-rows: 180px;
+        gap: 10px;
+    }
+
+    .fotos-viaje {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-rows: 180px;
+        gap: 10px;
+    }
+
+    .pie-competiciones {
+        padding: 30px 20px;
+    }
+}
+
+.foto-galeria-final-6 {
+    object-position: center center;
+}
+
+.foto-national-3 {
+    object-position: center 43% !important;
+}
+
+.foto-national-2 {
+    object-position: center 30% !important;
+}
+
+.foto-madrid-1 {
+    object-position: center 95% !important;
+}
+
+.foto-kimura-cup {
+    object-position: center 33% !important;
+}
+
+.foto-alcala-jucar {
+    object-position: center 70% !important;
+}

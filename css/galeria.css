@@ -1,0 +1,249 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #f5f0e7;
+    color: #342d28;
+    font-family: Georgia, serif;
+}
+
+/* CABECERA */
+
+.cabecera-galeria {
+    min-height: 340px;
+    padding: 30px 8%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background-color: #342d28;
+    color: #f5f0e7;
+}
+
+.volver-inicio {
+    color: #e8d8bd;
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.3s ease;
+}
+
+.volver-inicio:hover {
+    color: #c5a879;
+}
+
+.cabecera-galeria-contenido {
+    text-align: center;
+    padding: 55px 0;
+}
+
+.cabecera-galeria-contenido p {
+    color: #c5a879;
+    font-size: 12px;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+}
+
+.cabecera-galeria h1 {
+    font-size: clamp(38px, 6vw, 65px);
+    font-weight: normal;
+    margin-bottom: 15px;
+}
+
+.cabecera-galeria-contenido span {
+    color: #d8cfc2;
+    font-size: 16px;
+}
+
+/* GALERÍA */
+
+.contenedor-galeria {
+    max-width: 1250px;
+    margin: 70px auto;
+    padding: 0 25px;
+}
+
+.galeria-fotos {
+    columns: 3;
+    column-gap: 24px;
+}
+
+.galeria-fotos img {
+    width: 100%;
+    display: block;
+    margin-bottom: 24px;
+    border-radius: 3px;
+    break-inside: avoid;
+    cursor: zoom-in;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.galeria-fotos img:hover {
+    transform: scale(1.025);
+    box-shadow: 0 12px 30px rgba(52, 45, 40, 0.15);
+}
+
+/* VISOR DE FOTOGRAFÍAS */
+
+.visor-fotos {
+    position: fixed;
+    inset: 0;
+    z-index: 100000;
+    background: rgba(25, 21, 19, 0.96);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 70px 80px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.visor-fotos.visor-activo {
+    opacity: 1;
+    visibility: visible;
+}
+
+.visor-contenido {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 100%;
+    max-height: 100%;
+}
+
+.visor-contenido img {
+    max-width: 100%;
+    max-height: 78vh;
+    object-fit: contain;
+    border-radius: 3px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+#contadorFotos {
+    color: #e8d8bd;
+    font-size: 13px;
+    margin-top: 20px;
+    letter-spacing: 2px;
+}
+
+.visor-cerrar,
+.visor-anterior,
+.visor-siguiente {
+    position: absolute;
+    border: none;
+    background: transparent;
+    color: #f5f0e7;
+    cursor: pointer;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.visor-cerrar:hover,
+.visor-anterior:hover,
+.visor-siguiente:hover {
+    color: #c5a879;
+}
+
+.visor-cerrar {
+    top: 25px;
+    right: 35px;
+    font-size: 42px;
+    font-weight: normal;
+}
+
+.visor-anterior,
+.visor-siguiente {
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 25px;
+    padding: 15px;
+}
+
+.visor-anterior {
+    left: 25px;
+}
+
+.visor-siguiente {
+    right: 25px;
+}
+
+/* PIE DE PÁGINA */
+
+.pie-galeria {
+    text-align: center;
+    padding: 35px 20px;
+    color: #74695e;
+    font-size: 13px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 750px) {
+    .galeria-fotos {
+        columns: 2;
+    }
+
+    .visor-fotos {
+        padding: 60px 50px;
+    }
+
+    .visor-anterior {
+        left: 5px;
+    }
+
+    .visor-siguiente {
+        right: 5px;
+    }
+}
+
+@media (max-width: 480px) {
+    .galeria-fotos {
+        columns: 1;
+    }
+
+    .cabecera-galeria {
+        min-height: 290px;
+    }
+
+    .visor-fotos {
+        padding: 60px 35px;
+    }
+
+    .visor-cerrar {
+        top: 15px;
+        right: 20px;
+    }
+
+    .visor-anterior,
+    .visor-siguiente {
+        font-size: 18px;
+    }
+}
+
+/* EFECTO DE NIEVE Y DESTELLOS DEL RATÓN */
+
+.particula-raton {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 99999;
+    user-select: none;
+    animation: desaparecer-particula 1.2s ease-out forwards;
+    will-change: transform, opacity;
+}
+
+@keyframes desaparecer-particula {
+    0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(1) rotate(0deg);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(var(--mov-x), var(--mov-y))
+                   scale(0.2) rotate(180deg);
+    }
+}

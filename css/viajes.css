@@ -1,0 +1,827 @@
+
+/* =========================================================
+   NAVIDAD 2026 · KM DEL AÑO
+   Estilos completos de la página de viajes
+========================================================= */
+
+/* ---------------------------------------------------------
+   1. COLORES Y CONFIGURACIÓN GENERAL
+--------------------------------------------------------- */
+
+:root {
+    --beige: #eee0cc;
+    --beige-claro: #f7eee2;
+    --beige-oscuro: #ddc6a9;
+
+    --granate: #792d32;
+    --granate-oscuro: #562126;
+
+    --verde: #344b38;
+    --verde-oscuro: #24372a;
+
+    --dorado: #ad8751;
+
+    --texto: #392d25;
+    --texto-suave: #756457;
+
+    --borde-suave: rgba(173, 135, 81, 0.25);
+    --sombra: 0 15px 40px rgba(75, 48, 30, 0.08);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            #f8eddf 0%,
+            transparent 55%
+        ),
+        var(--beige);
+
+    color: var(--texto);
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+
+/* ---------------------------------------------------------
+   2. CABECERA
+--------------------------------------------------------- */
+
+.cabecera {
+    width: min(1180px, 90%);
+    margin: auto;
+    padding: 28px 0;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.volver {
+    color: var(--granate);
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: color 0.2s ease;
+}
+
+.volver:hover {
+    color: var(--granate-oscuro);
+    text-decoration: underline;
+}
+
+.marca {
+    color: var(--texto-suave);
+    font-family: Arial, sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+}
+
+
+/* ---------------------------------------------------------
+   3. INTRODUCCIÓN
+--------------------------------------------------------- */
+
+.intro {
+    text-align: center;
+    padding: 75px 20px 90px;
+}
+
+.etiqueta {
+    margin-bottom: 17px;
+
+    color: var(--dorado);
+    font-family: Arial, sans-serif;
+    font-size: 0.72rem;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.intro h1 {
+    color: var(--granate);
+    font-size: clamp(3.2rem, 8vw, 6.5rem);
+    font-weight: normal;
+    line-height: 1;
+}
+
+.subtitulo {
+    max-width: 550px;
+    margin: 22px auto 0;
+
+    color: var(--texto-suave);
+    font-size: 1.1rem;
+    line-height: 1.7;
+}
+
+
+/* ---------------------------------------------------------
+   4. CONTADOR DE KILÓMETROS
+--------------------------------------------------------- */
+
+.contador {
+    margin: 55px auto 35px;
+}
+
+.contador-numero {
+    display: block;
+
+    color: var(--granate);
+    font-family: Georgia, serif;
+    font-size: clamp(4.5rem, 13vw, 9rem);
+    font-weight: bold;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -5px;
+}
+
+.contador-unidad {
+    display: block;
+    margin-top: 15px;
+
+    color: var(--dorado);
+    font-family: Arial, sans-serif;
+    font-size: 0.85rem;
+    font-weight: bold;
+    letter-spacing: 5px;
+}
+
+.contador p {
+    margin-top: 12px;
+    color: var(--texto-suave);
+    font-size: 0.95rem;
+}
+
+
+/* ---------------------------------------------------------
+   5. COCHE DESTACADO
+--------------------------------------------------------- */
+
+.coche-destacado {
+    margin: 40px auto 0;
+}
+
+.coche-icono {
+    font-size: 3rem;
+    filter: grayscale(0.7);
+}
+
+.coche-destacado p {
+    margin-top: 8px;
+    color: var(--verde);
+    font-size: 1.15rem;
+    font-weight: bold;
+}
+
+.coche-destacado span {
+    display: block;
+    margin-top: 7px;
+
+    color: var(--texto-suave);
+    font-size: 0.9rem;
+}
+
+
+/* ---------------------------------------------------------
+   6. SECCIÓN DEL MAPA
+--------------------------------------------------------- */
+
+.seccion-mapa {
+    padding: 75px 5%;
+
+    background: rgba(255, 250, 243, 0.55);
+
+    border-top: 1px solid var(--borde-suave);
+    border-bottom: 1px solid var(--borde-suave);
+}
+
+.titulo-seccion {
+    margin-bottom: 45px;
+    text-align: center;
+}
+
+.titulo-seccion h2,
+.detalle-viaje h2 {
+    color: var(--granate);
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: normal;
+}
+
+.titulo-seccion > p:last-child {
+    margin-top: 12px;
+    color: var(--texto-suave);
+}
+
+
+/* ---------------------------------------------------------
+   7. DISTRIBUCIÓN DEL MAPA Y LA LISTA
+--------------------------------------------------------- */
+
+.zona-viajes {
+    width: min(1180px, 100%);
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(280px, 0.7fr);
+    gap: 35px;
+    align-items: start;
+}
+
+.mapa-contenedor {
+    min-width: 0;
+    padding: 20px;
+
+    overflow: hidden;
+
+    background: var(--beige-claro);
+    border: 1px solid var(--beige-oscuro);
+    border-radius: 18px;
+
+    box-shadow: var(--sombra);
+}
+
+.mapa-espana {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+
+/* ---------------------------------------------------------
+   8. PUNTOS DEL MAPA
+--------------------------------------------------------- */
+
+.punto-mapa {
+    cursor: pointer;
+    outline: none;
+}
+
+.punto-mapa line {
+    stroke: var(--dorado);
+    stroke-width: 1.2;
+    opacity: 0.9;
+    pointer-events: none;
+}
+
+.punto-mapa circle {
+    fill: var(--granate);
+    stroke: var(--beige-claro);
+    stroke-width: 2.5;
+
+    transition:
+        r 0.2s ease,
+        fill 0.2s ease;
+}
+
+.punto-mapa:hover circle,
+.punto-mapa.activo circle {
+    fill: var(--verde);
+    r: 7;
+}
+
+.punto-mapa text {
+    fill: var(--texto);
+
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    font-weight: bold;
+
+    paint-order: stroke;
+    stroke: var(--beige-claro);
+    stroke-width: 3px;
+    stroke-linejoin: round;
+
+    pointer-events: none;
+}
+
+.punto-mapa:focus-visible circle {
+    stroke: var(--dorado);
+    stroke-width: 4;
+}
+
+
+/* ---------------------------------------------------------
+   9. RUTA DEL VIAJE
+--------------------------------------------------------- */
+
+.ruta-viaje {
+    fill: none;
+
+    stroke: var(--granate);
+    stroke-width: 3;
+    stroke-linecap: round;
+
+    stroke-dasharray: 7 6;
+    opacity: 0.85;
+
+    pointer-events: none;
+}
+
+.ruta-progreso {
+    fill: none;
+
+    stroke: var(--dorado);
+    stroke-width: 4;
+    stroke-linecap: round;
+
+    pointer-events: none;
+}
+
+
+/* ---------------------------------------------------------
+   10. CITROËN C4 ANIMADO
+--------------------------------------------------------- */
+
+.coche-c4 {
+    overflow: visible;
+    pointer-events: none;
+}
+
+.sombra-coche {
+    fill: rgba(45, 37, 31, 0.2);
+}
+
+.coche-c4 .carroceria {
+    fill: #71838d;
+    stroke: #35434c;
+    stroke-width: 1.1;
+    stroke-linejoin: round;
+}
+
+.coche-c4 .ventana-trasera,
+.coche-c4 .ventana-delantera {
+    fill: #dce5e7;
+    stroke: #35434c;
+    stroke-width: 0.8;
+    stroke-linejoin: round;
+}
+
+.coche-c4 .detalle-coche {
+    fill: none;
+    stroke: #43545d;
+    stroke-width: 0.8;
+    opacity: 0.8;
+}
+
+.coche-c4 .rueda-c4 circle:first-child {
+    fill: #292725;
+    stroke: #171717;
+    stroke-width: 0.8;
+}
+
+.coche-c4 .rueda-c4 circle:last-child {
+    fill: #aeb8ba;
+    stroke: #59666b;
+    stroke-width: 0.7;
+}
+
+.coche-c4 .luz-delantera {
+    fill: #f5dba0;
+    stroke: #a58c61;
+    stroke-width: 0.4;
+}
+
+.coche-c4 .luz-trasera {
+    fill: #9e3434;
+    stroke: #642525;
+    stroke-width: 0.4;
+}
+
+
+/* ---------------------------------------------------------
+   11. PANEL DE DESTINOS
+--------------------------------------------------------- */
+
+.panel-destinos {
+    min-width: 0;
+    padding: 25px;
+
+    background: var(--beige-claro);
+    border: 1px solid var(--beige-oscuro);
+    border-radius: 18px;
+
+    box-shadow: var(--sombra);
+}
+
+.panel-cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--beige-oscuro);
+}
+
+.panel-cabecera h3 {
+    color: var(--granate);
+    font-size: 1.4rem;
+    font-weight: normal;
+}
+
+.panel-cabecera span {
+    color: var(--texto-suave);
+    font-family: Arial, sans-serif;
+    font-size: 0.75rem;
+}
+
+
+/* ---------------------------------------------------------
+   12. LISTA DE DESTINOS
+--------------------------------------------------------- */
+
+.lista-destinos {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+
+    max-height: 480px;
+    overflow-y: auto;
+
+    padding-top: 15px;
+    padding-right: 4px;
+
+    scrollbar-width: thin;
+    scrollbar-color: var(--beige-oscuro) transparent;
+}
+
+.lista-destinos::-webkit-scrollbar {
+    width: 6px;
+}
+
+.lista-destinos::-webkit-scrollbar-thumb {
+    background: var(--beige-oscuro);
+    border-radius: 10px;
+}
+
+.destino {
+    width: 100%;
+    padding: 14px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 9px;
+
+    color: var(--texto);
+    text-align: left;
+    font-family: inherit;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.destino:hover,
+.destino.activo {
+    background: #eee0cc;
+    border-color: var(--beige-oscuro);
+}
+
+.destino:hover {
+    transform: translateX(3px);
+}
+
+.destino:focus-visible {
+    outline: 2px solid var(--dorado);
+    outline-offset: 3px;
+}
+
+.destino-nombre {
+    display: block;
+    font-size: 1rem;
+}
+
+.destino-fecha {
+    display: block;
+    margin-top: 5px;
+
+    color: var(--texto-suave);
+    font-family: Arial, sans-serif;
+    font-size: 0.72rem;
+}
+
+.destino-flecha {
+    color: var(--granate);
+    font-size: 1.2rem;
+    transition: transform 0.2s ease;
+}
+
+.destino:hover .destino-flecha,
+.destino.activo .destino-flecha {
+    transform: translateX(3px);
+}
+
+
+/* ---------------------------------------------------------
+   13. DETALLE DEL VIAJE
+--------------------------------------------------------- */
+
+.detalle-viaje {
+    width: min(900px, 90%);
+    margin: 85px auto;
+    text-align: center;
+}
+
+.detalle-viaje > p:not(.etiqueta) {
+    max-width: 600px;
+    margin: 15px auto 35px;
+
+    color: var(--texto-suave);
+    line-height: 1.7;
+}
+
+
+/* ---------------------------------------------------------
+   14. TARJETAS DE KILÓMETROS
+--------------------------------------------------------- */
+
+.datos-km {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+
+    margin: 35px 0;
+}
+
+.datos-km > div {
+    padding: 22px 10px;
+
+    background: rgba(255, 250, 243, 0.6);
+    border: 1px solid var(--beige-oscuro);
+    border-radius: 12px;
+}
+
+.datos-km span {
+    display: block;
+
+    color: var(--dorado);
+    font-family: Arial, sans-serif;
+    font-size: 0.7rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.datos-km strong {
+    display: block;
+    margin-top: 10px;
+
+    color: var(--texto);
+    font-size: 1.7rem;
+    font-weight: normal;
+}
+
+.datos-km .dato-total {
+    background: var(--granate);
+    border-color: var(--granate);
+}
+
+.dato-total span,
+.dato-total strong {
+    color: #fff3e5;
+}
+
+
+/* ---------------------------------------------------------
+   15. BOTÓN DE RECORRIDO
+--------------------------------------------------------- */
+
+.boton-recorrido {
+    padding: 15px 28px;
+
+    background: var(--verde);
+    border: none;
+    border-radius: 30px;
+
+    color: white;
+    font-family: Arial, sans-serif;
+    font-size: 0.85rem;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease,
+        opacity 0.2s ease;
+}
+
+.boton-recorrido:hover:not(:disabled) {
+    background: var(--verde-oscuro);
+    transform: translateY(-2px);
+}
+
+.boton-recorrido:focus-visible {
+    outline: 3px solid var(--dorado);
+    outline-offset: 4px;
+}
+
+.boton-recorrido:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.mensaje-recorrido {
+    min-height: 25px;
+    margin-top: 18px;
+
+    color: var(--texto-suave);
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+
+/* ---------------------------------------------------------
+   16. PIE DE PÁGINA
+--------------------------------------------------------- */
+
+.pie {
+    padding: 35px 20px;
+
+    background: var(--granate-oscuro);
+    color: #f5e8d8;
+
+    text-align: center;
+}
+
+.pie p {
+    font-size: 1.15rem;
+    font-style: italic;
+}
+
+.pie span {
+    display: block;
+    margin-top: 15px;
+
+    color: #d7b98e;
+    font-family: Arial, sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+}
+
+
+/* ---------------------------------------------------------
+   17. TABLETS
+--------------------------------------------------------- */
+
+@media (max-width: 850px) {
+
+    .zona-viajes {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .panel-destinos {
+        width: 100%;
+    }
+
+    .lista-destinos {
+        max-height: 350px;
+    }
+
+}
+
+
+/* ---------------------------------------------------------
+   18. MÓVILES
+--------------------------------------------------------- */
+
+@media (max-width: 550px) {
+
+    .cabecera {
+        width: 92%;
+        padding: 20px 0;
+    }
+
+    .volver {
+        font-size: 0.85rem;
+    }
+
+    .marca {
+        font-size: 0.58rem;
+        letter-spacing: 1px;
+    }
+
+    .intro {
+        padding: 55px 18px 65px;
+    }
+
+    .subtitulo {
+        font-size: 1rem;
+    }
+
+    .contador-numero {
+        letter-spacing: -3px;
+    }
+
+    .contador-unidad {
+        letter-spacing: 3px;
+    }
+
+    .seccion-mapa {
+        padding: 55px 4%;
+    }
+
+    .titulo-seccion {
+        margin-bottom: 30px;
+    }
+
+    .mapa-contenedor {
+        padding: 8px;
+        border-radius: 12px;
+    }
+
+    .panel-destinos {
+        padding: 18px;
+    }
+
+    .lista-destinos {
+        max-height: 350px;
+    }
+
+    .datos-km {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .datos-km .dato-total {
+        grid-column: 1 / -1;
+    }
+
+    .datos-km strong {
+        font-size: 1.45rem;
+    }
+
+    .detalle-viaje {
+        margin: 60px auto;
+    }
+
+    .pie p {
+        font-size: 1rem;
+    }
+
+}
+
+
+/* ---------------------------------------------------------
+   19. PANTALLAS MUY PEQUEÑAS
+--------------------------------------------------------- */
+
+@media (max-width: 360px) {
+
+    .marca {
+        font-size: 0.5rem;
+        letter-spacing: 0.5px;
+    }
+
+    .contador-numero {
+        font-size: 4rem;
+    }
+
+    .datos-km > div {
+        padding: 18px 6px;
+    }
+
+    .datos-km span {
+        font-size: 0.62rem;
+    }
+
+    .datos-km strong {
+        font-size: 1.2rem;
+    }
+
+}
+
+
+/* ---------------------------------------------------------
+   20. ACCESIBILIDAD: MENOS MOVIMIENTO
+--------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}

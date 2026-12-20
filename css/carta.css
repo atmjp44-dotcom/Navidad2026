@@ -1,0 +1,436 @@
+
+/* =====================================
+   ESTILOS GENERALES
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #f0e9dc;
+    color: #342d28;
+    font-family: Georgia, serif;
+    overflow-x: hidden;
+}
+
+.volver-inicio {
+    position: absolute;
+    top: 28px;
+    left: 35px;
+    text-decoration: none;
+    color: #665548;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    transition: color 0.3s;
+}
+
+.volver-inicio:hover {
+    color: #9a3434;
+}
+
+/* =====================================
+   INTRODUCCIÓN
+===================================== */
+
+.escenario {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 100px 20px 60px;
+}
+
+.introduccion {
+    text-align: center;
+    margin-bottom: 65px;
+}
+
+.detalle {
+    display: block;
+    color: #a17d48;
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 18px;
+}
+
+.introduccion h1 {
+    font-size: clamp(30px, 5vw, 46px);
+    font-weight: normal;
+    margin-bottom: 15px;
+}
+
+.introduccion p {
+    color: #806f5d;
+    font-size: 15px;
+    font-style: italic;
+}
+
+/* =====================================
+   SOBRE
+===================================== */
+
+.zona-sobre {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    perspective: 1200px;
+}
+
+.sobre {
+    position: relative;
+    width: min(520px, 90vw);
+    height: 310px;
+    background: #873e3b;
+    border-radius: 5px;
+    box-shadow: 0 20px 45px rgba(49, 34, 24, 0.2);
+}
+
+.parte-trasera {
+    position: absolute;
+    inset: 0;
+    background: #9a4c46;
+    border-radius: 5px;
+    z-index: 1;
+}
+
+/* =====================================
+   PAPEL DE LA CARTA
+===================================== */
+
+.carta-saliendo {
+    position: absolute;
+    left: 5%;
+    bottom: 8px;
+    width: 90%;
+    height: 275px;
+    background: #fffdf5;
+    z-index: 2;
+    overflow: hidden;
+    border: 1px solid #e4d7bd;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+    transition: height 1.5s ease;
+}
+
+.papel {
+    min-height: 100%;
+    padding: 32px 38px;
+    background-color: #fffdf5;
+
+    /* Líneas horizontales */
+
+    background-image:
+        repeating-linear-gradient(
+            to bottom,
+            transparent 0,
+            transparent 31px,
+            #d8dce2 32px
+        );
+
+    background-position: 0 105px;
+
+    /* Bordes clásicos rojos y azules */
+
+    border: 10px solid transparent;
+
+    border-image: repeating-linear-gradient(
+        45deg,
+        #a83e3e 0px,
+        #a83e3e 9px,
+        #fffdf5 9px,
+        #fffdf5 15px,
+        #42618b 15px,
+        #42618b 24px,
+        #fffdf5 24px,
+        #fffdf5 30px
+    ) 10;
+}
+
+/* =====================================
+   ENCABEZADO DE LA CARTA
+===================================== */
+
+.encabezado-carta {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.encabezado-carta span {
+    display: block;
+    color: #a17d48;
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    letter-spacing: 3px;
+    margin-bottom: 14px;
+}
+
+.encabezado-carta h2 {
+    color: #873e3b;
+    font-family: Georgia, serif;
+    font-size: 23px;
+    font-style: italic;
+    font-weight: normal;
+}
+
+/* =====================================
+   TEXTO ESCRITO
+===================================== */
+
+.texto-carta {
+    color: #493b32;
+    font-family: "Segoe Print", "Comic Sans MS", cursive;
+    font-size: 13px;
+    line-height: 32px;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+    min-height: 100px;
+}
+
+.firma {
+    opacity: 0;
+    color: #873e3b;
+    font-family: "Segoe Print", cursive;
+    font-size: 21px;
+    text-align: right;
+    margin-top: 30px;
+    margin-bottom: 25px;
+    transition: opacity 1s ease;
+}
+
+/* =====================================
+   SOLAPA DEL SOBRE
+===================================== */
+
+.solapa {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 160px;
+    background: #a95750;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: top center;
+    transition: transform 1s ease;
+    z-index: 5;
+    backface-visibility: visible;
+}
+
+.frontal-sobre {
+    position: absolute;
+    inset: 0;
+    background: #873e3b;
+    clip-path: polygon(
+        0 100%,
+        0 0,
+        50% 52%,
+        100% 0,
+        100% 100%
+    );
+    z-index: 4;
+    pointer-events: none;
+}
+
+/* =====================================
+   SELLO DE LACRE
+===================================== */
+
+.sello {
+    position: absolute;
+    width: 53px;
+    height: 53px;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+
+    background: radial-gradient(
+        circle at 35% 30%,
+        #c77b69,
+        #782d2d 75%
+    );
+
+    border: 3px solid #bd8c59;
+    border-radius: 50%;
+
+    color: #f0d7ae;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 22px;
+    z-index: 6;
+
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+
+    transition: opacity 0.4s, transform 0.4s;
+}
+
+/* =====================================
+   ANIMACIÓN DE APERTURA
+===================================== */
+
+.sobre.abierto .solapa {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.sobre.abierto .sello {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.5);
+    pointer-events: none;
+}
+
+.sobre.abierto .carta-saliendo {
+    height: min(700px, 75vh);
+    overflow-y: auto;
+    z-index: 7;
+}
+
+/* =====================================
+   BOTÓN
+===================================== */
+
+.instrucciones {
+    text-align: center;
+    margin-top: 40px;
+}
+
+.instrucciones p {
+    color: #806f5d;
+    font-size: 14px;
+    font-style: italic;
+    margin-bottom: 18px;
+}
+
+#abrirCarta {
+    border: none;
+    background: #873e3b;
+    color: #fff8ed;
+
+    padding: 15px 32px;
+    border-radius: 4px;
+
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+
+    transition: background 0.3s, transform 0.3s;
+}
+
+#abrirCarta:hover {
+    background: #a95750;
+    transform: translateY(-3px);
+}
+
+#abrirCarta:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+/* =====================================
+   MENSAJE FINAL
+===================================== */
+
+.mensaje-final {
+    display: none;
+    text-align: center;
+    margin-top: 35px;
+    color: #9a4c46;
+    font-size: 22px;
+}
+
+.mensaje-final span {
+    color: #b18b54;
+    margin-bottom: 8px;
+    display: block;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 600px) {
+
+    .volver-inicio {
+        top: 20px;
+        left: 20px;
+    }
+
+    .escenario {
+        padding-top: 95px;
+    }
+
+    .introduccion {
+        margin-bottom: 45px;
+    }
+
+    .sobre {
+        height: 240px;
+    }
+
+    .carta-saliendo {
+        height: 215px;
+    }
+
+    .sobre.abierto .carta-saliendo {
+        height: min(650px, 72vh);
+    }
+
+    .papel {
+        padding: 25px 20px;
+        background-position: 0 98px;
+    }
+
+    .texto-carta {
+        font-size: 12px;
+        line-height: 32px;
+    }
+
+    .encabezado-carta h2 {
+        font-size: 20px;
+    }
+
+    .encabezado-carta {
+        margin-bottom: 25px;
+    }
+
+    .solapa {
+        height: 125px;
+    }
+
+    .sello {
+        width: 45px;
+        height: 45px;
+    }
+}
+
+/* EFECTO NAVIDEÑO DEL RATÓN */
+
+.particula-raton {
+    position: fixed;
+    pointer-events: none;
+    z-index: 99999;
+    transform: translate(-50%, -50%);
+    animation: desaparecerParticula 1.2s ease-out forwards;
+}
+
+@keyframes desaparecerParticula {
+    0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(
+            calc(-50% + var(--mov-x)),
+            calc(-50% + var(--mov-y))
+        ) scale(0.3);
+    }
+}
