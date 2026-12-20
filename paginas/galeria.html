@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestros recuerdos | Navidad 2026</title>
+
+    <link rel="stylesheet" href="../css/estilos.css">
+    <link rel="stylesheet" href="../css/galeria.css">
+</head>
+
+<body>
+
+    <header class="cabecera-galeria">
+        <a href="../index.html" class="volver-inicio">← Volver al inicio</a>
+
+        <div class="cabecera-galeria-contenido">
+            <p>RECUERDOS · NAVIDAD 2026</p>
+            <h1>Nuestros recuerdos</h1>
+            <span>Pequeños momentos, grandes recuerdos.</span>
+        </div>
+    </header>
+
+    <main class="contenedor-galeria">
+
+        <section class="galeria-fotos">
+
+            <img src="../img/peque1.jpg" alt="Recuerdo familiar 1" loading="lazy">
+            <img src="../img/peque2.jpg" alt="Recuerdo familiar 2" loading="lazy">
+            <img src="../img/peque3.jpg" alt="Recuerdo familiar 3" loading="lazy">
+            <img src="../img/peque4.jpg" alt="Recuerdo familiar 4" loading="lazy">
+            <img src="../img/peque5.jpg" alt="Recuerdo familiar 5" loading="lazy">
+            <img src="../img/peque6.jpg" alt="Recuerdo familiar 6" loading="lazy">
+            <img src="../img/peque7.jpg" alt="Recuerdo familiar 7" loading="lazy">
+            <img src="../img/peque8.jpg" alt="Recuerdo familiar 8" loading="lazy">
+            <img src="../img/peque9.jpg" alt="Recuerdo familiar 9" loading="lazy">
+            <img src="../img/peque10.jpg" alt="Recuerdo familiar 10" loading="lazy">
+            <img src="../img/peque11.jpg" alt="Recuerdo familiar 11" loading="lazy">
+            <img src="../img/peque12.jpg" alt="Recuerdo familiar 12" loading="lazy">
+            <img src="../img/peque13.jpg" alt="Recuerdo familiar 13" loading="lazy">
+            <img src="../img/peque14.jpg" alt="Recuerdo familiar 14" loading="lazy">
+            <img src="../img/peque15.jpg" alt="Recuerdo familiar 15" loading="lazy">
+            <img src="../img/peque16.jpg" alt="Recuerdo familiar 16" loading="lazy">
+            <img src="../img/peque17.jpg" alt="Recuerdo familiar 17" loading="lazy">
+            <img src="../img/peque18.jpg" alt="Recuerdo familiar 18" loading="lazy">
+            <img src="../img/peque19.jpg" alt="Recuerdo familiar 19" loading="lazy">
+            <img src="../img/peque20.jpg" alt="Recuerdo familiar 20" loading="lazy">
+            <img src="../img/peque21.jpg" alt="Recuerdo familiar 21" loading="lazy">
+            <img src="../img/peque22.jpg" alt="Recuerdo familiar 22" loading="lazy">
+            <img src="../img/peque23.jpg" alt="Recuerdo familiar 23" loading="lazy">
+            <img src="../img/peque25.jpg" alt="Recuerdo familiar 25" loading="lazy">
+            <img src="../img/peque26.jpg" alt="Recuerdo familiar 26" loading="lazy">
+            <img src="../img/peque27.jpg" alt="Recuerdo familiar 27" loading="lazy">
+            <img src="../img/peque28.jpg" alt="Recuerdo familiar 28" loading="lazy">
+            <img src="../img/peque29.jpg" alt="Recuerdo familiar 29" loading="lazy">
+            <img src="../img/peque30.jpg" alt="Recuerdo familiar 30" loading="lazy">
+        </section>
+
+    </main>
+
+    <footer class="pie-galeria">
+        <p>Con mucho cariño · Navidad 2026</p>
+    </footer>
+
+    <!-- VISOR DE FOTOGRAFÍAS -->
+    <div class="visor-fotos" id="visorFotos" aria-hidden="true">
+
+        <button class="visor-cerrar" id="cerrarVisor" aria-label="Cerrar">×</button>
+
+        <button class="visor-anterior" id="fotoAnterior" aria-label="Foto anterior">❮</button>
+
+        <div class="visor-contenido">
+            <img id="imagenAmpliada" src="" alt="Fotografía ampliada">
+            <span id="contadorFotos"></span>
+        </div>
+
+        <button class="visor-siguiente" id="fotoSiguiente" aria-label="Foto siguiente">❯</button>
+
+    </div>
+
+    <script>
+        const fotografias = document.querySelectorAll(".galeria-fotos img");
+
+        const visor = document.getElementById("visorFotos");
+        const imagenAmpliada = document.getElementById("imagenAmpliada");
+        const contador = document.getElementById("contadorFotos");
+
+        const cerrar = document.getElementById("cerrarVisor");
+        const anterior = document.getElementById("fotoAnterior");
+        const siguiente = document.getElementById("fotoSiguiente");
+
+        let indiceActual = 0;
+
+        function mostrarFoto(indice) {
+            indiceActual = (indice + fotografias.length) % fotografias.length;
+
+            imagenAmpliada.src = fotografias[indiceActual].src;
+            imagenAmpliada.alt = fotografias[indiceActual].alt;
+
+            contador.textContent =
+                `${indiceActual + 1} / ${fotografias.length}`;
+        }
+
+        function abrirVisor(indice) {
+            mostrarFoto(indice);
+            visor.classList.add("visor-activo");
+            visor.setAttribute("aria-hidden", "false");
+            document.body.style.overflow = "hidden";
+        }
+
+        function cerrarVisor() {
+            visor.classList.remove("visor-activo");
+            visor.setAttribute("aria-hidden", "true");
+            document.body.style.overflow = "";
+        }
+
+        fotografias.forEach((foto, indice) => {
+            foto.addEventListener("click", () => abrirVisor(indice));
+        });
+
+        cerrar.addEventListener("click", cerrarVisor);
+
+        anterior.addEventListener("click", () => {
+            mostrarFoto(indiceActual - 1);
+        });
+
+        siguiente.addEventListener("click", () => {
+            mostrarFoto(indiceActual + 1);
+        });
+
+        visor.addEventListener("click", (evento) => {
+            if (evento.target === visor) cerrarVisor();
+        });
+
+        document.addEventListener("keydown", (evento) => {
+            if (!visor.classList.contains("visor-activo")) return;
+
+            if (evento.key === "Escape") cerrarVisor();
+            if (evento.key === "ArrowLeft") mostrarFoto(indiceActual - 1);
+            if (evento.key === "ArrowRight") mostrarFoto(indiceActual + 1);
+        });
+    </script>
+
+    <script src="../js/efecto-navidad.js"></script>
+
+</body>
+</html>

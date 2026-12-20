@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Un recorrido por todos los kilómetros y recuerdos de nuestro 2026.">
+    <title>KM del año | Navidad 2026</title>
+
+    <link rel="stylesheet" href="../css/estilos.css">
+    <link rel="stylesheet" href="../css/viajes.css">
+
+    <script src="../js/viajes.js" defer></script>
+</head>
+
+<script src="../js/efecto-navidad.js"></script>
+<body>
+
+    <header class="cabecera">
+        <a class="volver" href="../index.html">← Volver al inicio</a>
+        <span class="marca">NAVIDAD 2026 · JP</span>
+    </header>
+
+    <main>
+        <section class="intro">
+            <p class="etiqueta">UN AÑO SOBRE RUEDAS</p>
+            <h1>KM del año</h1>
+            <p class="subtitulo">
+                Muchas carreteras, muchos destinos y una historia que hemos recorrido juntos.
+            </p>
+
+            <div class="contador">
+                <span class="contador-numero" id="total-km">0</span>
+                <span class="contador-unidad">KILÓMETROS</span>
+                <p>Recorridos durante 2026</p>
+            </div>
+
+            <div class="coche-destacado">
+                <div class="coche-icono" aria-hidden="true">🚘</div>
+                <p>Nuestro compañero de viaje</p>
+                <span>Mutxamel siempre fue el punto de partida.</span>
+            </div>
+        </section>
+
+        <section class="seccion-mapa">
+            <div class="titulo-seccion">
+                <p class="etiqueta">EL MAPA DE NUESTROS RECUERDOS</p>
+                <h2>De Mutxamel al resto de España</h2>
+                <p>Selecciona un destino para descubrir el viaje.</p>
+            </div>
+
+            <div class="zona-viajes">
+                <div class="mapa-contenedor">                
+                    <svg class="mapa-espana" viewBox="125 140 525 425"
+                        role="img"
+                        aria-label="Mapa de la península ibérica con los destinos de nuestros viajes">
+
+                        <!-- Mapa geográfico real guardado en la carpeta img -->
+                        <image
+                            href="../img/mapa-peninsula.svg"
+                            x="125"
+                            y="140"
+                            width="525"
+                            height="425"
+                            preserveAspectRatio="none"
+                        />
+
+                        <!-- Los destinos interactivos se dibujan encima -->
+                        <g id="ruta-mapa"></g>
+                        <g id="puntos-mapa"></g>
+                    </svg>
+                </div>
+
+                <aside class="panel-destinos">
+                    <div class="panel-cabecera">
+                        <h3>Nuestros destinos</h3>
+                        <span id="numero-destinos">0 viajes</span>
+                    </div>
+
+                    <div id="lista-destinos" class="lista-destinos">
+                        <!-- JavaScript introduce aquí los destinos -->
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <section class="detalle-viaje" id="detalle-viaje">
+            <p class="etiqueta">EL VIAJE SELECCIONADO</p>
+            <h2 id="nombre-destino">Elige un destino</h2>
+            <p id="descripcion-destino">
+                Cada viaje tiene una historia que merece ser recordada.
+            </p>
+
+            <div class="datos-km">
+                <div>
+                    <span>IDA</span>
+                    <strong id="km-ida">—</strong>
+                </div>
+                <div>
+                    <span>VUELTA</span>
+                    <strong id="km-vuelta">—</strong>
+                </div>
+                <div class="dato-total">
+                    <span>TOTAL DEL VIAJE</span>
+                    <strong id="km-viaje">—</strong>
+                </div>
+            </div>
+
+            <button id="boton-recorrido" class="boton-recorrido" type="button" disabled>
+                Ver recorrido del C4
+            </button>
+            <p id="mensaje-recorrido" class="mensaje-recorrido" aria-live="polite">
+                Selecciona un destino para empezar.
+            </p>
+        </section>
+
+        <footer class="pie">
+            <p>Hay viajes que terminan. Los recuerdos se quedan.</p>
+            <span>FELIZ NAVIDAD, PAPÁ Y MAMÁ · 2026</span>
+        </footer>
+    </main>
+
+</body>
+</html>
